@@ -1,0 +1,2501 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sporto Lyga TESTAS</title>
+<meta name="theme-color" content="#0E1A24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sporto Lyga">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Išdėstymas: kompaktiška juosta viršuje, vienas skyrius ekrane, apačioje skilčių juosta (kaip programėlėje) */
+:root{
+  --bg:#F2F5F7; --surface:#FFFFFF; --ink:#0E1A24; --muted:#5B6B78; --line:#D9E1E7;
+  --accent:#E2541B; --accent-ink:#FFFFFF; --band:#0E1A24; --band-ink:#EAF0F4; --band-muted:#8EA2B1;
+  --good:#1F8A5B; --bad:#C2372B; --star:#F2A900;
+  --p0:#E2541B; --p1:#1C6DD0; --p2:#1F8A5B; --p3:#9B3FCB; --p4:#C9930A; --p5:#D0347A; --p6:#C62828; --p7:#0E9AA7; --p8:#8D5A2B; --p9:#3A4652; --p10:#5E8F12; --p11:#233F8F; --p12:#8E1D3B; --p13:#E0705A; --p14:#7A6BC9; --p15:#0B6E5F; --p16:#7A6E12; --p17:#B0179B;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B131A; --surface:#121D26; --ink:#E6EDF2; --muted:#8FA1AF; --line:#22313D;
+  --accent:#FF7440; --accent-ink:#1A0A03; --band:#060B10; --band-ink:#EAF0F4; --band-muted:#7E93A3;
+  --good:#3CC48A; --bad:#FF6B5E; --star:#FFC933;
+  --p0:#FF7440; --p1:#5AA2FF; --p2:#3CC48A; --p3:#C37BF0; --p4:#F2C23D; --p5:#FF6FAE; --p6:#FF5A5A; --p7:#3FD0DB; --p8:#C98B55; --p9:#A7B4C0; --p10:#A3D94B; --p11:#7C9BFF; --p12:#E06A8C; --p13:#FF9A85; --p14:#B3A6FF; --p15:#34C3A8; --p16:#CFC04A; --p17:#F062DA;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B131A; --surface:#121D26; --ink:#E6EDF2; --muted:#8FA1AF; --line:#22313D;
+  --accent:#FF7440; --accent-ink:#1A0A03; --band:#060B10; --band-ink:#EAF0F4; --band-muted:#7E93A3;
+  --good:#3CC48A; --bad:#FF6B5E; --star:#FFC933;
+  --p0:#FF7440; --p1:#5AA2FF; --p2:#3CC48A; --p3:#C37BF0; --p4:#F2C23D; --p5:#FF6FAE; --p6:#FF5A5A; --p7:#3FD0DB; --p8:#C98B55; --p9:#A7B4C0; --p10:#A3D94B; --p11:#7C9BFF; --p12:#E06A8C; --p13:#FF9A85; --p14:#B3A6FF; --p15:#34C3A8; --p16:#CFC04A; --p17:#F062DA;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--band)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Viršutinė juosta */
+.band{background:var(--band);color:var(--band-ink)}
+.band .top{padding-block:14px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--band-muted)}
+.title{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,6.3vw,30px);line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.title span,h1 span{color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(40px,9vw,64px);line-height:.9;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.daybar{padding-block:0 12px;display:flex;flex-direction:column;gap:6px}
+.clock{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted);font-variant-numeric:tabular-nums}
+.clock b{color:var(--band-ink);font-weight:500}
+.progress{height:4px;background:color-mix(in srgb,var(--band-ink) 14%,transparent);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0}
+.mechip{display:inline-flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--band-ink) 9%,transparent);border:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent);color:var(--band-ink);border-radius:999px;padding:6px 12px 6px 9px;font-size:14px;font-weight:600}
+.mechip:hover{border-color:var(--band-ink)}
+.mechip{max-width:38vw}
+@media (max-width:400px){ .title{font-size:clamp(19px,5.5vw,24px)} .mechip{font-size:13px;padding:5px 10px 5px 8px;gap:6px;max-width:34vw} .eyebrow{font-size:9.5px} }
+#me-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whoami{flex:0 1 auto;min-width:0}
+
+/* Turinys: viena skiltis vienu metu */
+.app{max-width:760px;padding-block:18px calc(96px + env(safe-area-inset-bottom,0px))}
+.tab{display:flex;flex-direction:column;gap:26px}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.status{font-size:12.5px;color:var(--muted);text-align:center;margin:22px 0 0}
+
+/* Apatinė skilčių juosta */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabbar button{position:relative;background:none;border:0;border-radius:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;font-size:11px;font-weight:600;min-width:0}
+.tabbar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--ink)}
+.tabbar button[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;background:var(--accent);border-radius:0 0 2px 2px}
+.tabbar .plus svg{width:30px;height:30px;padding:5px;border-radius:50%;background:var(--accent);color:var(--accent-ink);stroke-width:2.6;margin-top:-4px}
+.tabbar .plus[aria-current="page"]::before{display:none}
+.unread{position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+
+section{min-width:0}
+h2{font-family:var(--f-display);font-weight:800;font-size:23px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px;line-height:1}
+.sub{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+
+/* Leaderboard */
+.board{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:2px 14px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;border-radius:0;text-align:left;color:inherit;font:inherit;width:100%}
+.row:last-child{border-bottom:0}
+.streak{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.row:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.rank{font-family:var(--f-display);font-weight:900;font-size:28px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.row.lead .rank{color:var(--accent)}
+.rank .prize{display:block;font-family:var(--f-mono);font-weight:600;font-size:9.5px;line-height:1;margin-top:3px;color:var(--accent);letter-spacing:0;white-space:nowrap}
+/* Kompaktiška lentelė, kai dalyvių daug (8+) */
+.board.compact .row{padding:8px 0;gap:3px 10px;grid-template-columns:34px minmax(0,1fr) auto}
+.board.compact .rank{font-size:22px}
+.rank:has(.prize){grid-row:1 / span 3;align-self:start}
+/* Prizinės vietos: švelnus fonas ir aiškesnė riba po paskutinės prizinės vietos */
+.board .row.prized{background:none}
+/* Minimalistinė lentelė */
+.board{border:0;background:none;padding:0}
+.board .row{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.board.compact .row{padding:9px 2px;gap:5px 12px;grid-template-columns:30px minmax(0,1fr) auto}
+.board.compact .rank{font-size:17px;font-weight:700;color:var(--muted)}
+.board .row.lead .rank{color:var(--accent)}
+.board.compact .who{font-size:15.5px;font-weight:600;gap:7px}
+.board .dot{width:8px;height:8px}
+.board.compact .pts{font-size:19px;font-weight:700}
+.board .pts small{display:none}
+.board.compact .bar{height:2px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.board .bar i{opacity:.85}
+.board .rank .prize{font-size:9px;font-weight:500;color:var(--muted);margin-top:2px}
+.board .row.lead .rank .prize{color:var(--accent)}
+.board .streak{font-size:12px;font-weight:600}
+.board .idle{font-size:11px;font-weight:600;padding:0 6px}
+.row.prized:first-child{border-radius:9px 9px 0 0}
+.row.prize-last{border-bottom:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line))}
+.prize-cut{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 0 0}
+.board.compact .who{font-size:15.5px}
+.board.compact .pts{font-size:23px}
+.board.compact .bar{height:4px}
+.board.compact .mix{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;min-width:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.pts{font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.pts small{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-left:3px;font-weight:500}
+.bar{grid-column:2 / 4;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;transition:width .5s ease}
+.mix{grid-column:2 / 4;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.mix.icons{display:flex;gap:10px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.mix.icons .ic{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.mix.icons .ic i{font-style:normal;font-size:14px;line-height:1}
+.idle{font-size:11.5px;font-weight:700;color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,transparent);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.gap{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:right;grid-column:3;grid-row:1}
+
+/* Chart */
+.chartbox{padding:14px 12px 10px}
+.chartbox svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.empty{color:var(--muted);font-size:14px;padding:18px 4px;text-align:center}
+
+/* Log form */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1 / -1}
+label,.lbl{display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0}
+input,select{font:inherit;font-family:var(--f-body);font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dur{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dur .u{position:relative;display:block;min-width:0}
+.dur input{padding-right:46px;font-variant-numeric:tabular-nums}
+.dur input::-webkit-inner-spin-button,.dur input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dur input{-moz-appearance:textfield;appearance:textfield}
+.dur i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--f-body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);pointer-events:none}
+.preview{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:12px}
+.preview .val{font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.preview .rule{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border-radius:4px}
+.primary{grid-column:1 / -1;background:var(--accent);color:var(--accent-ink);border:0;padding:13px;font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.msg{grid-column:1 / -1;font-size:13.5px;min-height:1.2em;margin:0}
+.msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+.warn{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:color-mix(in srgb,var(--star) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--star) 55%,transparent);border-radius:8px;padding:10px 12px;font-size:14px}
+.warn span{flex:1 1 220px;min-width:0}
+.warn.block{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.fix{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+
+/* Feed */
+.feed{list-style:none;margin:0;padding:0 14px;display:flex;flex-direction:column}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.feed li:last-child{border-bottom:0}
+.feed .t{font-weight:600;overflow-wrap:anywhere}
+.feed .m{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.feed .p{font-family:var(--f-display);font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.reacts{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.react{display:inline-flex;align-items:center;gap:3px;background:none;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.react .c{font-size:12px;font-variant-numeric:tabular-nums}
+.react.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.react.add{color:var(--muted);font-size:12.5px;padding:2px 10px}
+.react.pick{background:var(--bg)}
+.feed .acts{grid-column:2;text-align:right;display:flex;gap:6px;justify-content:flex-end}
+.link{background:none;border:0;padding:2px 0;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.link.danger{color:var(--bad)}
+.more{margin-top:10px}
+
+/* Login */
+.login{position:fixed;inset:0;z-index:50;background:var(--band);color:var(--band-ink);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.login-in{max-width:620px;margin:0 auto;padding-block:min(14vh,110px) 40px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+.login h2{font-family:var(--f-display);font-weight:800;font-size:30px;text-transform:uppercase;margin:26px 0 0;color:var(--band-ink)}
+.login p{margin:0;color:var(--band-muted);font-size:15px}
+.inst-btn{display:block;width:100%;margin:18px 0 14px;padding:16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.03em}
+.login .inst-done{margin:16px 0 18px;color:var(--band-ink);font-size:16px;line-height:1.5}
+.inst-steps{margin:16px 0 18px;padding-left:22px;color:var(--band-ink);font-size:16px;line-height:1.5}
+.inst-steps li{margin-bottom:10px}
+.inst-steps .shr{display:inline-block;width:14px;height:16px;vertical-align:-2px;border:2px solid currentColor;border-top:none;border-radius:0 0 3px 3px;position:relative;margin:0 2px}
+.inst-steps .shr::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:13px;background:currentColor;transform:translateX(-50%)}
+.inst-steps .shr::after{content:"";position:absolute;left:50%;top:-8px;width:6px;height:6px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.login-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.login-grid button{min-width:0;overflow:hidden;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--band-ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent);color:var(--band-ink);padding:16px 14px;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;text-align:left;border-radius:6px}
+.login-grid button:hover,.login-grid button:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.login-grid button:last-child:nth-child(odd){grid-column:1 / -1}
+.login-grid .dot{width:14px;height:14px}
+.whoami{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.install{border-color:var(--accent);color:var(--band-ink);padding:6px 11px}
+.ios-steps{margin:10px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ios-steps b{white-space:nowrap}
+.logout{background:none;border:1px solid color-mix(in srgb,var(--band-ink) 30%,transparent);color:var(--band-muted);font-size:12px;padding:4px 10px;border-radius:999px}
+.logout:hover{color:var(--band-ink);border-color:var(--band-ink)}
+.posting-as{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.posting-as b{color:var(--ink)}
+
+.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+@media (min-width:560px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw{display:flex;align-items:center;gap:10px;min-width:0;background:color-mix(in srgb,var(--band-ink) 7%,transparent);border:2px solid color-mix(in srgb,var(--band-ink) 14%,transparent);color:var(--band-ink);padding:9px 10px;border-radius:6px;text-align:left;font:inherit}
+.sw .chip{width:26px;height:26px;border-radius:50%;flex:none}
+.sw .nm{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.sw .nm b{font-family:var(--f-display);font-weight:800;font-size:17px;overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:.02em}
+.sw .nm small{font-size:12px;color:var(--band-muted)}
+.sw:hover:not(:disabled),.sw:focus-visible{border-color:var(--band-ink)}
+.sw.mine{border-color:var(--band-ink);background:color-mix(in srgb,var(--band-ink) 14%,transparent)}
+.sw:disabled{opacity:.38;cursor:not-allowed}
+.login-msg{min-height:1.2em;color:#FF8A80 !important}
+.back{align-self:flex-start;margin-top:6px;font-size:13px;padding:6px 12px}
+
+/* Chat */
+.chat{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.msgs{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:10px;height:calc(100dvh - 330px - env(safe-area-inset-bottom,0px));min-height:260px;overflow-y:auto;overscroll-behavior:contain}
+.msgs li{display:flex;gap:9px;align-items:flex-start;min-width:0}
+.msgs .av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:15px;color:#fff}
+.msgs .bubble{min-width:0;flex:1}
+.msgs .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.msgs .nm{font-weight:700;font-size:14px}
+.msgs .tm{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.msgs .tx{font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msgs .rm{margin-left:auto}
+.likes{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.like{display:inline-flex;align-items:center;gap:4px;background:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.like .h{font-size:13px}
+.like.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.like:disabled{opacity:.6}
+.likers{font-size:11.5px;color:var(--muted)}
+.quote{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:1px 8px;margin:3px 0 4px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote b{color:var(--ink);font-weight:600}
+.msgs li.flash .bubble{animation:flash 1.4s ease-out}
+@keyframes flash{from{background:color-mix(in srgb,var(--accent) 20%,transparent)}to{background:transparent}}
+.replybar,.editbar{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding:3px 8px;min-width:0}
+.replybar span,.editbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replybar b,.editbar b{color:var(--ink)}
+.msgs .emptychat{color:var(--muted);font-size:14px;justify-content:center;padding:14px 0}
+.chatform{border-top:1px solid var(--line);padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+.chatform select{grid-column:1 / -1;font-size:14px;padding:7px 8px}
+.chatform textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;resize:none;min-height:42px;max-height:140px;width:100%}
+.chatform textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chatform .send{background:var(--accent);color:var(--accent-ink);border:0;padding:0 16px;font-family:var(--f-display);font-weight:800;font-size:17px;letter-spacing:.05em;text-transform:uppercase;align-self:stretch}
+.chatform .send:disabled{opacity:.45}
+.chatform .msg{grid-column:1 / -1}
+.attach{display:grid;place-items:center;width:42px;align-self:stretch;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:19px;cursor:pointer}
+.attach:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.pending-img{grid-column:1 / -1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.pending-img img{width:44px;height:44px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.imgbtn{display:inline-flex;align-items:center;gap:6px;margin-top:5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--ink)}
+.imgbtn:disabled{opacity:.6}
+.photo-row{grid-column:1 / -1;display:flex;flex-direction:column;gap:8px}
+.attach.wide{width:auto;justify-content:start;display:flex;flex-direction:row;align-items:center;gap:8px;padding:9px 12px;font-family:inherit;font-size:14px;letter-spacing:normal;text-transform:none;color:var(--ink)}
+.attach.wide span{color:var(--muted)}
+.viewer{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;box-shadow:none}
+.viewer::backdrop{background:rgba(0,0,0,.88)}
+.viewer-in{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.viewer .close{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));color:#fff;font-size:34px;z-index:2}
+.viewer .cap{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom,0px));text-align:center;color:#ddd;font-size:13px}
+
+/* Points table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#rules td:nth-child(2),#rules td:nth-child(3){white-space:nowrap}
+.h2row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.h2row select{width:auto;font-size:14px;padding:6px 8px}
+.weekrange{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.h2row h2{margin:0}
+.lg-note{font-size:12px;color:var(--muted)}
+.lg-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12.5px;color:var(--ink)}
+.lg-btn.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.seg button{background:none;border:0;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.boardnote{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.who .mvp{font-size:13px;margin-left:2px}
+.msgs li.bot .av{background:linear-gradient(160deg,#F2C23D,#C9930A)!important;color:#1A0A03;font-size:15px}
+.msgs li.bot .bubble{background:color-mix(in srgb,#C9930A 9%,var(--surface));border:1px solid color-mix(in srgb,#C9930A 45%,transparent);border-radius:12px;padding:9px 11px}
+.msgs li.bot .nm{color:#B8860B}
+.msgs li.bot .tx{font-size:13.5px;line-height:1.45;white-space:normal}
+.msgs li.bot.bcard .bubble{background:linear-gradient(180deg,#FFF6DC 0%,#FFFDF6 55%,#fff 100%);border:1px solid #EBCB72;border-radius:14px;padding:10px 12px 9px;box-shadow:0 4px 14px rgba(201,147,10,.10);color:#1d232b}
+.bcard .tx{font-size:13.5px}
+.bcard .bh{text-align:center;font-family:var(--f-display);font-weight:800;font-size:13.5px;letter-spacing:.07em;text-transform:uppercase;color:#A87708;margin-top:2px}
+.bcard .bd{text-align:center;font-size:11.5px;color:#8C8168;margin:1px 0 8px}
+.bcard .br{display:flex;align-items:center;gap:10px;padding:5px 2px;border-top:1px solid #F2E6C4}
+.bcard .bd + .br{border-top:0}
+.bcard .br i{font-style:normal;width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#FCF0CC}
+.bcard .bt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.bcard .bt small{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#8C8168}
+.bcard .bt > span,.bcard .who{font-weight:650;color:#1d232b}
+.bcard .who{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcard .who::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc,#C9930A);margin-right:6px;vertical-align:1px}
+.bcard .bv{text-align:right;display:flex;flex-direction:column;flex:none;line-height:1.15}
+.bcard .bv b{font-family:var(--f-display);font-weight:900;font-size:19px;color:#1d232b;font-variant-numeric:tabular-nums}
+.bcard .bv small{font-size:11px;color:#8C8168}
+.bcard .bt em{font-style:normal;font-size:11.5px;color:#8C8168}
+.bcard .bf{text-align:center;font-weight:700;margin-top:8px;padding-top:7px;border-top:1px solid #F2E6C4}
+.recap .rh{font-family:var(--f-display);font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#B8860B;margin:2px 0 7px}
+.recap .rl{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid color-mix(in srgb,#C9930A 22%,transparent)}
+.recap .rl:nth-child(2){border-top:0}
+.recap .rl i{font-style:normal;width:20px;flex:none;text-align:center}
+.recap .rl b{font-weight:700}
+.recap .rf{margin-top:7px;font-weight:600}
+.hbtns{display:flex;gap:8px;flex:none}
+.info.rec-btn{font-style:normal;font-family:inherit;font-weight:400;font-size:15px}
+.rec-list .br:first-child{border-top:0}
+.rec-list .bv small{white-space:nowrap}
+.info{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
+.info:hover{background:var(--ink);color:var(--bg)}
+dialog{border:0;border-radius:8px;padding:18px 18px 12px;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(6,11,16,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-head h2{font-size:22px}
+.close{background:none;border:0;color:var(--muted);font-size:28px;line-height:1;padding:0 4px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+/* Savaitės lyderis */
+.week{display:flex;flex-direction:column;gap:12px}
+.champ{display:flex;align-items:center;gap:12px}
+.crown{font-size:30px;line-height:1}
+.champ .cn{font-family:var(--f-display);font-weight:900;font-size:28px;line-height:1;text-transform:uppercase}
+.champ .cp{font-size:13px;color:var(--muted)}
+.wrows{display:flex;flex-direction:column;gap:7px}
+.wrow{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:14px}
+.wrow .wr{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.wrow .wn{display:flex;align-items:center;gap:7px;min-width:0}
+.wrow .wp{font-weight:700;font-variant-numeric:tabular-nums}
+.wrow .wb{grid-column:2 / 4;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.wrow .wb i{display:block;height:100%}
+.lastweek{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+
+/* Asmeninė statistika */
+.sheet{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 40px);overflow-y:auto}
+.st-top{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px}
+.st-top .big{font-family:var(--f-display);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.st-top .rk{font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{grid-column:span 2}
+.tile{background:var(--bg);border-radius:8px;padding:10px;min-width:0}
+.tile b{display:block;font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile span{font-size:11.5px;color:var(--muted)}
+.st-h{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.st-best{font-size:14px}
+.st-best small{color:var(--muted)}
+.wk svg{display:block;width:100%;height:auto}
+
+/* Bonus card */
+.bonus{border:2px solid var(--accent);border-radius:10px;padding:14px 16px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));display:flex;flex-direction:column;gap:8px}
+.bonus .eyebrow2{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bonus h3{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05;margin:0;text-transform:uppercase;text-wrap:balance}
+.bonus p{margin:0;font-size:14px}
+.bonus .who-got{font-size:13px;color:var(--muted)}
+.bonus form{grid-template-columns:1fr 1fr;margin-top:4px}
+.bonus .primary{font-size:17px;padding:10px}
+.bonus.later{border-style:dashed;background:var(--surface)}
+.bonus.later h3{font-size:20px}
+
+/* Calendar */
+.cal{padding:12px}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.calnav b{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.calnav button{background:none;border:1px solid var(--line);color:var(--ink);width:34px;height:34px;font-size:18px;line-height:1;padding:0}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wd{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0 4px}
+.day{position:relative;min-height:50px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:4px 4px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font:inherit;min-width:0}
+.day .dn{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.day .dots{display:flex;flex-wrap:wrap;gap:2px}
+.day .dots i{width:7px;height:7px;border-radius:50%}
+.day.out{visibility:hidden}
+.day.future{opacity:.55}
+.day.today{border-color:var(--ink);border-width:2px;padding:3px 3px 4px}
+.day.bonusday{border-color:var(--accent);border-style:solid;background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.day.bonusday.future{opacity:1}
+.day.bonusday::after{content:"★";position:absolute;top:1px;right:3px;font-size:15px;color:var(--star);line-height:1;text-shadow:0 0 6px color-mix(in srgb,var(--star) 70%,transparent)}
+.day.nextbonus{border-width:2px;padding:3px 3px 4px;background:color-mix(in srgb,var(--star) 22%,var(--bg));box-shadow:0 0 0 2px color-mix(in srgb,var(--star) 35%,transparent)}
+.day.nextbonus::after{font-size:18px;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.day.nextbonus::after{animation:none}}
+.day.sel.bonusday{background:var(--ink)}
+.day.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.daydetail{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.daydetail h3{font-family:var(--f-display);font-weight:800;font-size:20px;margin:0 0 6px;text-transform:uppercase}
+.daydetail ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.daydetail li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.daydetail li span:first-child{display:flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere}
+.daydetail li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bbox{border:1.5px dashed var(--accent);border-radius:5px;padding:10px 12px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.bbox .bk{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bbox .bt{font-family:var(--f-display);font-weight:800;font-size:20px;text-transform:uppercase;line-height:1.05}
+.bbox .bd{font-size:14px}
+.bbox .bh,.bbox .bg{font-size:12.5px;color:var(--muted)}
+.bbox .bg:empty{display:none}
+.blist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.blist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.blist .d{font-family:var(--f-mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.blist .x{font-size:12.5px;color:var(--muted);grid-column:2 / 4}
+.dlg-sec{font-family:var(--f-display);font-weight:800;font-size:18px;text-transform:uppercase;margin:18px 0 0}
+
+/* ===== Minimalistinis stilius ===== */
+h2{font-size:17px;letter-spacing:.04em;margin-bottom:8px}
+.card{border:0;border-radius:12px;padding:14px}
+.hint{font-size:12px}
+/* Statistikos kortelės */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile,.tile{grid-column:auto;background:none;border-radius:0;padding:10px 4px 9px;text-align:center}
+.tile:nth-child(-n+3){border-bottom:1px solid var(--line)}
+.tile:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.tile b{font-size:21px;font-weight:800;white-space:nowrap}
+.tile b small{font-family:var(--f-body,inherit);font-size:12px;font-weight:600;color:var(--muted)}
+.tile span{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.st-top{margin:0 0 12px}
+.st-top .big{font-size:34px;font-weight:800}
+.st-top .rk{font-size:12.5px}
+.st-h{font-size:10px;margin:16px 0 6px}
+/* Savaitės lyderis */
+.week{gap:10px}
+.champ .cn{font-size:19px;font-weight:800}
+.champ .cp{font-size:12px}
+.wrow{font-size:13.5px}
+.wrow .wb{height:2px}
+.lastweek{font-size:12px;padding-top:8px}
+/* Lenktynės */
+.chartbox{padding:10px 8px 8px}
+.lg-btn{padding:1px 8px;font-size:12px}
+/* Veiklos */
+.feed{padding:0 12px}
+.feed li{padding:10px 0;gap:1px 10px}
+.feed .t{font-size:14.5px}
+.feed .m{font-size:12px}
+.feed .p{font-size:18px;font-weight:700}
+.react{padding:0 7px;font-size:13px}
+.react.add{border:0;padding:0;font-size:12px}
+/* Forma */
+.preview .val{font-size:30px;font-weight:800}
+.preview .rule{font-size:12px}
+/* Kalendorius */
+.daydetail h3{font-size:16px}
+.daydetail li{font-size:13.5px}
+.primary{font-size:16px;padding:11px;letter-spacing:.05em}
+.calnav b{font-size:17px}
+.calnav button{width:30px;height:30px;font-size:15px}
+/* Pokalbiai */
+.msgs .nm{font-size:13.5px}
+.msgs .tx{font-size:14px}
+.msgs .av{width:26px;height:26px;font-size:13px}
+.like{padding:1px 8px;font-size:12px}
+
+/* ===== Sezono finalas ===== */
+#finale{margin-bottom:6px}
+.fin-hero{position:relative;overflow:hidden;background:var(--band);color:var(--band-ink);border-radius:16px;padding:22px 18px 18px;text-align:center}
+.fin-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle at 12% 18%,#F2C23D 0 2px,transparent 3px),radial-gradient(circle at 85% 12%,#FF7440 0 2px,transparent 3px),radial-gradient(circle at 72% 70%,#5AA2FF 0 2px,transparent 3px),radial-gradient(circle at 20% 78%,#3CC48A 0 2px,transparent 3px),radial-gradient(circle at 50% 8%,#F2C23D 0 1.5px,transparent 2.5px),radial-gradient(circle at 92% 52%,#C37BF0 0 2px,transparent 3px),radial-gradient(circle at 6% 50%,#FF6FAE 0 1.5px,transparent 2.5px),radial-gradient(ellipse 80% 60% at 50% 0%,rgba(242,194,61,.22),transparent 70%)}
+.fin-hero>*{position:relative}
+.cf-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cf{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:0;animation:cf-fall 3.2s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes cf-fall{0%{opacity:1;transform:translateY(0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+.fin-name{background:linear-gradient(100deg,currentColor 40%,#fff 50%,currentColor 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fin-shine 3.5s ease-in-out 1s infinite}
+@keyframes fin-shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}.fin-name{animation:none}}
+.fin-eb{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--band-muted)}
+.fin-tro{font-size:42px;line-height:1;margin:10px 0 4px}
+.fin-lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F2C23D;font-weight:700}
+.fin-name{font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1.02;text-transform:uppercase;margin-top:4px}
+.fin-sub{font-size:13.5px;color:var(--band-muted);margin-top:6px}
+.fin-sub b{color:var(--band-ink)}
+.fin-pre{display:inline-block;margin-top:10px;font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--band-ink)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:18px 0 6px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pod .pn{font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pp{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:5px}
+.pod .blk{width:100%;border-radius:10px 10px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;color:#fff}
+.pod .blk b{font-family:var(--f-display);font-weight:900;font-size:26px;line-height:1}
+.pod .blk small{font-size:11.5px;font-weight:700;opacity:.92;margin-top:3px}
+.pod.p1 .blk{height:104px}.pod.p2 .blk{height:78px}.pod.p3 .blk{height:60px}
+.pod .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;margin-bottom:5px}
+.fin-more{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--muted);margin:4px 0 16px}
+.fin-more b{color:var(--ink)}
+.fin-h{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aw{background:var(--surface);border-radius:12px;padding:11px 12px;min-width:0}
+.aw .ai{font-size:20px;line-height:1}
+.aw .at{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.25}
+.aw .an{font-weight:800;font-size:15.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw .av2{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:12px;padding:12px 4px;text-align:center}
+.tot div:not(:first-child){border-left:1px solid var(--line)}
+.tot b{display:block;font-family:var(--f-display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.tot span{font-size:10.5px;color:var(--muted)}
+.pre-log{text-align:center;padding:26px 20px}
+.pre-log .pre-ico{font-size:40px;line-height:1;margin-bottom:10px}
+.pre-log .pre-t{font-size:17px;margin:0 0 8px}
+.pre-log .pre-s{color:var(--muted);font-size:14px;line-height:1.45;margin:0 0 18px}
+.pre-log .pre-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pre-log .pre-btns button{flex:1 1 140px;max-width:220px;min-height:48px;white-space:nowrap}
+.pre-log .pre-btns .primary{font-size:16px;padding:12px 14px}
+.pre-log .ghost{background:transparent;border:1px solid var(--line,#d6dde3);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer}
+.msgs li.wcard .bubble{background:#FFFCF3;box-shadow:none;border-color:#EFDDA6}
+.wcard .wc-h{font-weight:700;font-size:14px;color:#1d232b;margin-top:2px;text-align:center}
+.wcard .wc-d{font-family:inherit;letter-spacing:0;text-transform:none;text-align:center;font-size:11.5px;color:#8C8168;margin:1px 0 10px}
+.wcard .wc-l{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.4;color:#3a4350;padding:2px 0}
+.wcard .wc-l i{font-style:normal;font-size:13px;width:18px;flex:none;text-align:center}
+.wcard .wc-l b{font-weight:650;color:#1d232b}
+.wcard .wc-f{font-size:12.5px;color:#5c5545;margin-top:8px;padding-top:7px;border-top:1px solid #F2E6C4}
+.push-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.push-card .pc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35}
+.push-card .pc-t span{color:var(--muted);font-size:12.5px}
+.push-card .pc-b{display:flex;flex-direction:column;gap:6px;flex:none}
+.pc-on{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.pc-no{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;padding:2px}
+#push-toggle{margin-top:4px}
+#push-toggle.off{background:transparent;color:inherit;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<!-- Atidarius per Messenger / Facebook / Instagram / Viber naršyklę: Android – automatiškai perkeliame į Chrome; iPhone – siūlome atidaryti Safari -->
+<div id="inapp" hidden style="position:fixed;inset:0;z-index:9999;background:#0b1020;color:#f1e9d8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif">
+  <img src="icon-192.png" alt="" width="84" height="84" style="border-radius:20px;margin-bottom:18px">
+  <div style="font-weight:800;font-size:24px;line-height:1.2;margin-bottom:10px">Atidaryk naršyklėje</div>
+  <div id="inapp-txt" style="color:#b9b2a5;max-width:340px;margin-bottom:22px"></div>
+  <a id="inapp-btn" href="#" style="display:block;width:100%;max-width:320px;padding:15px 18px;border-radius:14px;background:#e0c084;color:#0b1020;font-weight:800;text-decoration:none;font-size:17px;margin-bottom:12px"></a>
+  <button id="inapp-copy" type="button" style="width:100%;max-width:320px;padding:13px 18px;border-radius:14px;border:1px solid #e0c084;background:transparent;color:#e0c084;font-weight:700;font-size:16px;margin-bottom:22px">Kopijuoti nuorodą</button>
+  <div id="inapp-how" style="color:#b9b2a5;font-size:14px;max-width:340px"></div>
+  <button id="inapp-skip" type="button" style="margin-top:22px;background:none;border:0;color:#7d7769;font-size:13px;text-decoration:underline">Tęsti čia (neįdiegsi programėlės)</button>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  if(!/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|Instagram|Viber|Snapchat|Line\//i.test(ua)) return;
+  try{ if(sessionStorage.getItem("sl27b-inapp-skip")) return; }catch(_){}
+  var url = location.href.split("#")[0].replace(/[?&]ia=1/,"");
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  var intent = "intent://" + url.replace(/^https?:\/\//,"") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url + (url.indexOf("?")<0?"?":"&") + "ia=1") + ";end";
+  if(android && !/[?&]ia=1/.test(location.search)){ location.href = intent; }
+  function show(){
+    var box = document.getElementById("inapp"); if(!box) return;
+    box.hidden = false; box.style.display = "flex";
+    var btn = document.getElementById("inapp-btn");
+    if(ios){
+      document.getElementById("inapp-txt").textContent = "Programėlę galima įsidiegti tik atidarius ją Safari naršyklėje.";
+      btn.textContent = "Atidaryti Safari"; btn.href = "x-safari-" + url;
+      document.getElementById("inapp-how").innerHTML = "Jei neatsidarė: paspausk <b>⋯</b> arba <b>⇪</b> viršuje ar apačioje ir pasirink <b>„Atidaryti naršyklėje“</b> (Open in Safari / Open in browser).";
+    } else {
+      document.getElementById("inapp-txt").textContent = "Programėlę galima įsidiegti tik atidarius ją Chrome naršyklėje.";
+      btn.textContent = "Atidaryti Chrome"; btn.href = intent;
+      document.getElementById("inapp-how").innerHTML = "Jei neatsidarė: paspausk <b>⋮</b> viršuje dešinėje ir pasirink <b>„Atidaryti naršyklėje“</b> (Open in Chrome / Open in browser).";
+    }
+    document.getElementById("inapp-copy").onclick = function(){
+      var b = this;
+      function ok(){ b.textContent = "Nukopijuota – įklijuok į " + (ios ? "Safari" : "Chrome"); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(ok, function(){ prompt("Nukopijuok nuorodą:", url); }); }
+      else prompt("Nukopijuok nuorodą:", url);
+    };
+    document.getElementById("inapp-skip").onclick = function(){ try{ sessionStorage.setItem("sl27b-inapp-skip","1"); }catch(_){} box.hidden = true; box.style.display = "none"; };
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
+})();
+</script>
+<header class="band">
+  <div class="wrap top">
+    <div class="brand">
+      <div class="eyebrow" id="eyebrow-top"></div>
+      <div class="title">Sporto Lyga <span>TESTAS</span></div>
+    </div>
+    <div class="whoami" id="whoami" hidden><button type="button" class="mechip" id="logout" title="Keisti vardą ar spalvą"><span class="dot" id="me-dot"></span><span id="me-name"></span></button><button type="button" class="logout install" id="install-btn" hidden>Įdiegti</button></div>
+  </div>
+  <div class="wrap daybar">
+    <div class="clock" id="clock"></div>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+</header>
+
+<div class="login" id="login" hidden role="dialog" aria-modal="true" aria-labelledby="login-h">
+  <div class="login-in">
+    <div class="eyebrow" id="eyebrow-login"></div>
+    <h1>Sporto Lyga <span>TESTAS</span></h1>
+    <div id="step-install" hidden>
+      <h2>Pirma įsidiek</h2>
+      <div id="inst-android" hidden>
+        <button type="button" class="inst-btn" id="inst-go">Įdiegti programėlę</button>
+        <ol class="inst-steps" id="inst-manual" hidden>
+          <li>Viršuje dešinėje paspausk <b>⋮</b> (trys taškai).</li>
+          <li>Pasirink <b>„Įdiegti programą“</b> arba <b>„Pridėti prie pagrindinio ekrano“</b>.</li>
+          <li>Atidaryk <b>Sporto Lyga</b> ženkliuką telefono ekrane ir ten pasirink savo vardą.</li>
+        </ol>
+        <p class="inst-done" id="inst-done" hidden>✅ Įdiegta! Atidaryk <b>Sporto Lyga</b> ženkliuką telefono ekrane ir ten pasirink savo vardą.</p>
+      </div>
+      <ol class="inst-steps" id="inst-ios">
+        <li>Apačioje paspausk <b>Bendrinti</b> <span class="shr" aria-hidden="true"></span> (kvadratas su rodykle aukštyn).</li>
+        <li>Pasirink <b>„Pridėti prie pradžios ekrano“</b> ir paspausk <b>Pridėti</b>.</li>
+        <li>Atidaryk <b>Sporto Lyga</b> ženkliuką telefono ekrane ir ten pasirink savo vardą.</li>
+      </ol>
+      <button type="button" class="logout back" id="skip-install">Tęsti naršyklėje be įdiegimo →</button>
+    </div>
+    <div id="step-name">
+      <h2 id="login-h">Kas tu?</h2>
+      <p>Pasirink savo vardą. Jis bus automatiškai pridėtas prie tavo veiklų, bonusų ir žinučių.</p>
+      <div class="login-grid" id="login-grid"></div>
+    </div>
+    <div id="step-color" hidden>
+      <h2 id="color-h"></h2>
+      <p>Ši spalva tave žymės lentelėje, grafike, kalendoriuje ir pokalbiuose. Kiekvienas turi skirtingą spalvą.</p>
+      <div class="swatches" id="swatches"></div>
+      <p class="login-msg" id="login-msg" role="status"></p>
+      <button type="button" class="logout back" id="color-back">← Atgal</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap app">
+  <!-- Lentelė -->
+  <div class="tab" id="tab-board" data-tab="board">
+    <section id="finale" aria-label="Sezono rezultatai" hidden></section>
+    <section id="bonus-sec" aria-label="Bonuso diena" hidden></section>
+    <div class="push-card" id="push-card" hidden>
+      <div class="pc-t"><b>🔔 Priminimai telefone</b><span>Bonuso dienos rytą ir jei 2 dienas nieko neįrašei.</span></div>
+      <div class="pc-b"><button type="button" class="pc-on" id="push-on">Įjungti</button><button type="button" class="pc-no" id="push-no">Ne, ačiū</button></div>
+    </div>
+    <section aria-labelledby="h-board">
+      <div class="h2row"><h2 id="h-board">Turnyrinė lentelė</h2><span class="seg" role="group" aria-label="Lentelės laikotarpis"><button type="button" id="bm-season" aria-pressed="true">Sezonas</button><button type="button" id="bm-week" aria-pressed="false">Ši savaitė</button></span><span class="hbtns"><button class="info rec-btn" id="rec-btn" type="button" aria-label="Lygos rekordai" title="Lygos rekordai">🏆</button><button class="info" id="info-btn" type="button" aria-label="Kaip skaičiuojami taškai" title="Kaip skaičiuojami taškai">i</button></span></div>
+      <p class="boardnote" id="board-note" hidden></p>
+      <div class="board" id="board"></div>
+      <p class="hint">Paspausk ant vardo – pamatysi statistiką.</p>
+    </section>
+    <section aria-labelledby="h-week">
+      <div class="h2row"><h2 id="h-week">Savaitės lyderis</h2><span class="weekrange" id="week-range"></span></div>
+      <div class="card week" id="week"></div>
+    </section>
+    <section aria-labelledby="h-race">
+      <h2 id="h-race">Lenktynės</h2>
+      <div class="card chartbox"><div id="chart"></div><div class="legend" id="legend"></div></div>
+    </section>
+  </div>
+
+  <!-- Veiklos -->
+  <div class="tab" id="tab-feed" data-tab="feed" hidden>
+    <section aria-labelledby="h-feed">
+      <div class="h2row"><h2 id="h-feed">Veiklos</h2><select id="feed-filter" aria-label="Rodyti sportininko veiklas"></select></div>
+      <ul class="feed card" id="feed"></ul>
+      <button class="link more" id="more" hidden>Rodyti daugiau</button>
+    </section>
+  </div>
+
+  <!-- Registruoti -->
+  <div class="tab" id="tab-log" data-tab="log" hidden>
+    <section aria-labelledby="h-log">
+      <h2 id="h-log">Registruoti veiklą</h2>
+      <div class="card pre-log" id="f-pre" hidden>
+        <div class="pre-ico">⏳</div>
+        <p class="pre-t">Veiklas registruoti galėsi nuo <b>sausio&nbsp;1&nbsp;d.</b></p>
+        <p class="pre-s">Iki tol – susipažink su taisyklėmis ir bonusų kalendoriumi. Pirmas bonusas jau sausio 1-ąją: bent 45 min. veiklos – +5 taškai.</p>
+        <div class="pre-btns"><button type="button" class="primary" id="f-pre-rules">Taisyklės</button><button type="button" class="ghost" id="f-pre-cal">Bonusų kalendorius</button></div>
+      </div>
+      <div class="card" id="f-card">
+        <form id="form" novalidate>
+          <div class="posting-as">Registruoja: <b>–</b></div>
+          <div class="editbar" id="f-edit" hidden><span id="f-edit-t"></span><button type="button" class="link" id="f-edit-x">Atšaukti</button></div>
+          <label class="full">Veikla<select id="f-sport"></select></label>
+          <label class="full" id="f-amount-l"><span id="f-unit">Atstumas (km)</span><input id="f-amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="10" required></label>
+          <input id="f-min" type="hidden">
+          <div class="lbl full" id="f-dur-l"><span>Trukmė</span>
+            <div class="dur">
+              <span class="u"><input id="f-h" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-label="Valandos"><i>val.</i></span>
+              <span class="u"><input id="f-m" type="number" inputmode="numeric" min="0" step="1" placeholder="45" aria-label="Minutės"><i>min.</i></span>
+            </div>
+          </div>
+          <label class="full" id="f-date-l">Data<input id="f-date" type="date" required></label>
+          <label class="full"><span id="f-note-l">Pastaba (neprivaloma)</span><input id="f-note" type="text" maxlength="80"></label>
+          <div class="photo-row" id="f-photo" hidden>
+            <label class="attach wide" id="f-attach-l"><input id="f-file" type="file" accept="image/*" hidden>📷 Pridėti nuotrauką <span>(neprivaloma)</span></label>
+            <div class="pending-img" id="f-pending" hidden><img id="f-thumb" alt=""><span id="f-pending-t">Nuotrauka paruošta</span><button type="button" class="link" id="f-unattach">Pašalinti</button></div>
+          </div>
+          <div class="warn" id="f-warn" role="status" hidden><span id="f-warn-t"></span><button type="button" class="fix" id="f-fix" hidden></button></div>
+          <div class="preview"><div class="rule" id="f-rule"></div><div class="val" id="f-pts">0</div></div>
+          <button class="primary" id="f-submit" type="submit">Pridėti taškus</button>
+          <p class="msg" id="f-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Kalendorius -->
+  <div class="tab" id="tab-cal" data-tab="cal" hidden>
+    <section aria-labelledby="h-cal">
+      <h2 id="h-cal">Kalendorius</h2>
+      <div class="card cal">
+        <div class="calnav"><button type="button" id="cal-prev" aria-label="Ankstesnis mėnuo">‹</button><b id="cal-title"></b><button type="button" id="cal-next" aria-label="Kitas mėnuo">›</button></div>
+        <div class="calgrid" id="cal-grid"></div>
+        <p class="hint" style="margin:8px 0 0">★ – bonuso diena, mirgantis – artimiausias.</p>
+        <div class="daydetail" id="cal-detail"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pokalbiai -->
+  <div class="tab" id="tab-chat" data-tab="chat" hidden>
+    <section aria-labelledby="h-chat">
+      <h2 id="h-chat">Pokalbiai</h2>
+      <div class="chat card">
+        <ul class="msgs" id="msgs" aria-live="polite"></ul>
+        <form class="chatform" id="chatform" novalidate>
+          <div class="replybar" id="c-reply" hidden><span id="c-reply-t"></span><button type="button" class="link" id="c-reply-x" aria-label="Atšaukti atsakymą">✕</button></div>
+          <label class="attach" id="c-attach-l" title="Pridėti nuotrauką" aria-label="Pridėti nuotrauką"><input id="c-file" type="file" accept="image/*" hidden>📷</label>
+          <textarea id="c-text" rows="1" maxlength="500" placeholder="Parašyk žinutę…" aria-label="Žinutė"></textarea>
+          <button class="send" id="c-send" type="submit">Siųsti</button>
+          <div class="pending-img" id="c-pending" hidden><img id="c-thumb" alt=""><span id="c-pending-t">Nuotrauka paruošta</span><button type="button" class="link" id="c-unattach">Pašalinti</button></div>
+          <p class="msg" id="c-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <p class="status" id="status">Jungiamasi prie lygos…</p>
+</main>
+
+<nav class="tabbar" aria-label="Skiltys">
+  <div class="tabbar-in">
+    <button type="button" data-go="board" aria-label="Lentelė"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4"/></svg><span>Lentelė</span></button>
+    <button type="button" data-go="feed" aria-label="Veiklos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Veiklos</span></button>
+    <button type="button" data-go="log" class="plus" aria-label="Registruoti veiklą"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Pridėti</span></button>
+    <button type="button" data-go="cal" aria-label="Kalendorius"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Kalendorius</span></button>
+    <button type="button" data-go="chat" aria-label="Pokalbiai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg><span>Pokalbiai</span><i class="unread" id="chat-dot" hidden></i></button>
+  </div>
+</nav>
+
+<dialog class="sheet" id="rec-dlg" aria-labelledby="h-rec">
+  <div class="dlg-head"><h2 id="h-rec">Lygos rekordai</h2><button class="close" id="rec-close" type="button" aria-label="Uždaryti">×</button></div>
+  <p class="sub" style="margin:0 0 6px">Geriausias vienos veiklos rezultatas kiekvienoje sporto šakoje.</p>
+  <div class="bcard rec-list" id="rec-body"></div>
+</dialog>
+
+<dialog class="sheet" id="stats-dlg" aria-labelledby="st-name">
+  <div class="dlg-head"><h2 id="st-name"></h2><button class="close" id="stats-close" type="button" aria-label="Uždaryti">×</button></div>
+  <div id="stats-body"></div>
+</dialog>
+
+<dialog class="viewer" id="img-dlg" aria-label="Nuotrauka">
+  <button class="close" id="img-close" type="button" aria-label="Uždaryti">×</button>
+  <div class="viewer-in" id="img-wrap"><img id="img-full" alt=""></div>
+  <div class="cap" id="img-cap"></div>
+</dialog>
+
+<dialog id="ios-dlg" aria-labelledby="h-ios">
+  <div class="dlg-head"><h2 id="h-ios">Įdiek programėlę</h2><button class="close" id="ios-close" type="button" aria-label="Uždaryti">×</button></div>
+  <ol class="ios-steps">
+    <li>Atidaryk šį puslapį <b>Safari</b> naršyklėje.</li>
+    <li>Apačioje paspausk <b>Bendrinti</b> (kvadratas su rodykle aukštyn).</li>
+    <li>Pasirink <b>„Pridėti prie pradžios ekrano“</b> ir paspausk <b>Pridėti</b>.</li>
+  </ol>
+  <p class="sub" style="margin:8px 0 6px">Programėlės ženkliukas atsiras tavo telefono ekrane.</p>
+</dialog>
+
+<dialog id="rules-dlg" aria-labelledby="h-rules">
+  <div class="dlg-head"><h2 id="h-rules">Kaip skaičiuojami taškai</h2><button class="close" id="rules-close" type="button" aria-label="Uždaryti">×</button></div>
+  <p class="sub">Taškai skiriami proporcingai: pvz., 45 min. sporto salėje = 3,75 taško, 7,5 km bėgimo = 7,5 taško. Trumpesnės už mažiausią ribą veiklos neužskaitomos. Veiklą reikia užregistruoti per 2 dienas: pvz., penktadienio veiklą – iki sekmadienio pabaigos.</p>
+  <p class="sub" id="tie-rule">Jei keli žaidėjai surenka vienodai taškų, jie dalijasi vieta, o tų vietų prizų suma padalijama po lygiai (pvz., du žaidėjai 2-oje vietoje gauna po (40 + 35) / 2 = 37,5 €).</p>
+  <div style="overflow-x:auto"><table id="rules"></table></div>
+  <h3 class="dlg-sec">Bonusų dienos</h3>
+  <p class="sub" style="margin-top:4px">Kiekvieną bonuso dieną galima gauti papildomų taškų. Kiekvienas sportininkas tą patį bonusą gali gauti tik kartą.</p>
+  <ul class="blist" id="bonus-list"></ul>
+  <div id="push-sec" hidden>
+    <h3 class="dlg-sec">Priminimai telefone</h3>
+    <p class="sub" style="margin-top:4px" id="push-state"></p>
+    <button type="button" class="pc-on" id="push-toggle" hidden></button>
+  </div>
+</dialog>
+
+<script>
+/* ===== NUSTATYMAI ===== Įklijuokite Google Apps Script „Web app“ nuorodą: */
+const API_URL = "";
+/* ====================== */
+
+/* Bandomojo sezono dalyviai ir tikrosios lygos (nuo sausio 1 d.) dalyviai */
+const ATHLETES_TEST = ["Jimiz","Tomas","Vygantas","Justas","Paulius","Eduardas","Dainius"];
+const ATHLETES_REAL = ["Jimiz","Justas","Dainius","Vyga","Tomas","Paulius","Kamilė","Eduardas","Mariukas","Erika","Egis"];
+const BOT = "Sporto Lyga";
+const PALETTE_NAMES = ["Oranžinė","Mėlyna","Žalia","Violetinė","Geltona","Rožinė","Raudona","Žydra","Ruda","Grafito","Salotinė","Tamsiai mėlyna","Bordo","Koralinė","Alyvinė","Smaragdinė","Alyvuogių","Purpurinė"];
+let PLAYER_COLORS = {}, colorsSupported = true, dataReady = false;
+/* Žaidėjo spalva: pasirinkta (iš lentelės) arba numatytoji, jei ji dar laisva */
+function colorIdx(name){
+  const c = PLAYER_COLORS[name]; if(c && Number(c.slice(1)) < PALETTE_NAMES.length) return Number(c.slice(1));
+  const taken = new Set(Object.entries(PLAYER_COLORS).filter(([n])=>n!==name).map(([,v])=>Number(v.slice(1))));
+  let i = ATHLETES.indexOf(name); if(!taken.has(i)) return i;
+  for(let k=0;k<PALETTE_NAMES.length;k++) if(!taken.has(k)) return k;
+  return 0;
+}
+/* Rodomi tik prisijungę žaidėjai (išsirinkę spalvą). Senas skriptas be spalvų – rodomi visi. */
+function active(){ return ATHLETES.filter(a => !colorsSupported || PLAYER_COLORS[a] || a===ME); }
+function col(name){ return `var(--p${colorIdx(name)})`; }
+// unit: km arba min; pts skiriama už `per` vienetų
+const SPORTS = [
+  {id:"run",    name:"Bėgimas",                     unit:"km",  per:1,  pts:1},
+  {id:"walk",   name:"Ėjimas",                      unit:"km",  per:1,  pts:1},
+  {id:"bike",   name:"Dviratis",                    unit:"km",  per:3,  pts:1},
+  {id:"swim",   name:"Plaukimas",                   unit:"km",  per:1,  pts:4},
+  {id:"gym",    name:"Sporto salė",                 unit:"min", per:60, pts:5},
+  {id:"games",  name:"Sporto žaidimai",             unit:"min", per:60, pts:5, desc:"krepšinis, futbolas, tinklinis, tenisas, padelis"},
+  {id:"dance",  name:"Šokiai / Zumba / Pilates",    unit:"min", per:60, pts:6},
+  {id:"hiit",   name:"HIIT / Hyrox / Body Pump",    unit:"min", per:60, pts:8},
+  {id:"martial", name:"Kovos menai",                unit:"min", per:60, pts:8},
+  {id:"xc",     name:"Lygumų slidinėjimas",         unit:"min", per:60, pts:8},
+  {id:"ski",    name:"Kalnų slidinėjimas / snieglentė", unit:"min", per:60, pts:3},
+  {id:"hunt",   name:"Medžioklė / žvejyba",         unit:"min", per:60, pts:1.5},
+];
+const SPORT = Object.fromEntries(SPORTS.map(s=>[s.id,s]));
+const ICON = {run:"🏃", walk:"🚶", bike:"🚴", swim:"🏊", gym:"🏋️", games:"⚽", dance:"💃", hiit:"⚡", martial:"🥊", xc:"🎿", ski:"🏂", hunt:"🎣"};
+/* Trumpas kiekis ikonai: 97 km, 13,5 km, 9 val., 45 min. */
+function shortAmt(id, v){ const s = SPORT[id]; if(s.unit==="km") return (v>=20 ? Math.round(v) : fmt(Math.round(v*10)/10)) + " km"; return v>=60 ? fmt(Math.round(v/60*10)/10)+" val." : Math.round(v)+" min."; }
+/* Kiek pilnų dienų iš eilės žaidėjas nesportavo (šiandiena neskaičiuojama) */
+function idleDays(name){
+  const t = lastLogDay(); if(t < START) return 0;
+  const ds = sportEntries().filter(e=>e.athlete===name && e.date<=t).map(e=>e.date).sort();
+  const from = ds.length ? addDays(ds[ds.length-1],1) : START;
+  let n = 0; for(let d=from; d<t; d=addDays(d,1)) n++;
+  return n;
+}
+/* Mažiausia veikla, kuri užskaitoma (km arba min.) */
+const MINS = {run:3, walk:3, bike:10, swim:0.3, gym:20, games:20, dance:20, hiit:20, martial:20, xc:20, ski:20, hunt:45};
+function minText(id){ const m = MINS[id]; if(m==null) return ""; return id==="swim" ? `${Math.round(m*1000)} m` : SPORT[id].unit==="km" ? `${fmt(m)} km` : `${m} min.`; }
+function durText(m){ m = Math.round(m); return m >= 60 ? `${Math.floor(m/60)} val. ${String(m%60).padStart(2,"0")} min.` : `${m} min.`; }
+function paceText(e){
+  if(e.sport==="bike") return `${fmt(e.amount/(e.minutes/60))} km/h`;
+  const per = e.sport==="swim" ? e.minutes/(e.amount*10) : e.minutes/e.amount, mm = Math.floor(per), ss = Math.round((per-mm)*60);
+  const t = ss===60 ? `${mm+1}:00` : `${mm}:${String(ss).padStart(2,"0")}`;
+  return e.sport==="swim" ? `${t} /100 m` : `${t} /km`;
+}
+function durOf(e){ const s = SPORT[e.sport]; if(!s) return 0; return s.unit==="min" ? e.amount : (Number(e.minutes)||0); }
+function tooShort(e){ const m = MINS[e.sport]; return m!=null && e.amount < m - 1e-9; }
+
+/* ===== BONUSŲ DIENOS =====
+   kind "auto"  – taškai skiriami automatiškai pagal tą dieną užregistruotas veiklas.
+   kind "claim" – sportininkas pats įveda rezultatą (žingsnius, kalorijas); galima pateikti tą ir kitą dieną.
+   rule.type: km (atstumas nurodytose veiklose), minutes (trukmė nurodytose veiklose), sports (skirtingų veiklų sk.), points (veiklos taškai) */
+const BONUSES_REAL = [
+  {id:"b20", date:"2027-01-01", kind:"auto",  pts:5,  title:"Naujametinis startas",  desc:"Pradėk metus aktyviai: bent 45 min. veiklos per dieną (bet kokia veikla).", rule:{type:"dayMinutes", min:45}},
+  {id:"b21", date:"2027-01-13", kind:"claim", pts:5,  title:"Laisvės gynėjų žingsniai",       desc:"Sausio 13-ąją surink bent 13 000 žingsnių (pagal laikrodį ar telefoną).", field:"Žingsniai", unitLabel:"žingsnių", photo:"Pridėk žingsnių ekrano nuotrauką (iš laikrodžio ar telefono).", min:13000, max:200000},
+  {id:"b22", date:"2027-01-22", kind:"claim", confirm:true, pts:5, title:"Alus už Žalgirį", desc:"Žalgiris žaidžia su Virtus – išgerk bent vieną alaus už Žalgirio pergalę.", field:"Alus", button:"Išgėriau alaus 🍺", photo:"Pridėk nuotrauką su alumi 🍺", min:1},
+  {id:"b23", date:"2027-02-14", kind:"auto",  pts:10, title:"Dvigubas Valentinas",   desc:"Atlik bent 2 skirtingas veiklas tą pačią dieną (pvz., bėgimas ir sporto salė; du ėjimai nesiskaito).", rule:{type:"sports", min:2}},
+  {id:"b24", date:"2027-02-16", kind:"claim", pts:10, title:"16K žingsnių Lietuvai",       desc:"Vasario 16-ąją surink bent 16 000 žingsnių (pagal laikrodį ar telefoną).", field:"Žingsniai", unitLabel:"žingsnių", photo:"Pridėk žingsnių ekrano nuotrauką (iš laikrodžio ar telefono).", min:16000, max:200000},
+  {id:"b26", date:"2027-02-27", end:"2027-02-28", kind:"auto", pts:10, title:"Baseino savaitgalis", desc:"Vasario 27 arba 28 d. nuplauk bent 1 km per dieną. Bonusas skiriamas vieną kartą.", rule:{type:"km", sports:["swim"], min:1}},
+  {id:"b25", date:"2027-03-11", kind:"auto",  pts:10, title:"Laisvės 90 minučių",            desc:"Bent 90 min. vienos veiklos metu (vienas įrašas, bet kokia veikla).", rule:{type:"singleMinutes", min:90}},
+  {id:"b27", date:"2027-03-31", kind:"claim", pts:10, title:"Foto finišas",          desc:"Paskutinę lygos dieną surink bent 30 000 žingsnių (pagal laikrodį ar telefoną).", field:"Žingsniai", unitLabel:"žingsnių", photo:"Pridėk žingsnių ekrano nuotrauką (iš laikrodžio ar telefono).", min:30000, max:200000},
+];
+/* Bandomojo sezono bonusai (26.10–30.11) – tie patys tipai kaip tikrojo sezono */
+const BONUSES_TEST = [
+  {id:"t1", date:"2026-10-28", kind:"auto",  pts:5,  title:"Rudens startas",        desc:"Bent 45 min. veiklos per dieną (bet kokia veikla).", rule:{type:"dayMinutes", min:45}},
+  {id:"t2", date:"2026-11-02", kind:"claim", pts:5,  title:"Vėlinių žingsniai",     desc:"Lapkričio 2-ąją surink bent 13 000 žingsnių (pagal laikrodį ar telefoną).", field:"Žingsniai", unitLabel:"žingsnių", photo:"Pridėk žingsnių ekrano nuotrauką (iš laikrodžio ar telefono).", min:13000, max:200000},
+  {id:"t3", date:"2026-11-06", kind:"claim", confirm:true, pts:5, title:"Penktadienio bokalas", desc:"Savaitė baigta – išgerk bent vieną alaus už savo komandą.", field:"Alus", button:"Išgėriau alaus 🍺", photo:"Pridėk nuotrauką su alumi 🍺", min:1},
+  {id:"t4", date:"2026-11-11", kind:"auto",  pts:10, title:"Dvigubas lapkritis",    desc:"Atlik bent 2 skirtingas veiklas tą pačią dieną (pvz., bėgimas ir sporto salė; du ėjimai nesiskaito).", rule:{type:"sports", min:2}},
+  {id:"t5", date:"2026-11-16", kind:"claim", pts:10, title:"16K žingsnių",          desc:"Lapkričio 16-ąją surink bent 16 000 žingsnių (pagal laikrodį ar telefoną).", field:"Žingsniai", unitLabel:"žingsnių", photo:"Pridėk žingsnių ekrano nuotrauką (iš laikrodžio ar telefono).", min:16000, max:200000},
+  {id:"t6", date:"2026-11-21", kind:"auto",  pts:10, title:"90 minučių iššūkis",    desc:"Bent 90 min. vienos veiklos metu (vienas įrašas, bet kokia veikla).", rule:{type:"singleMinutes", min:90}},
+  {id:"t7", date:"2026-11-30", kind:"auto",  pts:10, title:"Foto finišas",          desc:"Paskutinę dieną nuplauk bent 1 km.", rule:{type:"km", sports:["swim"], min:1}},
+];
+/* ===== SEZONAS =====
+   TEST_SEASON = true – bandomasis sezonas 2026-10-26 – 2026-11-30.
+   Prieš sausio 1 d. pakeisti į false (ir išvalyti bandomuosius duomenis). */
+const TEST_SEASON = false;
+const ATHLETES = TEST_SEASON ? ATHLETES_TEST : ATHLETES_REAL;
+const BONUSES = TEST_SEASON ? BONUSES_TEST : BONUSES_REAL;
+const BONUS = Object.fromEntries(BONUSES.map(b=>[b.id,b]));
+
+/* Prizai už 1–5 vietas (rodomi tik tikrojoje lygoje) */
+const PRIZES = TEST_SEASON ? [] : [100, 40, 35, 25, 20];
+const START = TEST_SEASON ? "2026-10-26" : "2027-01-01", END = TEST_SEASON ? "2026-11-30" : "2027-03-31", NEWYEAR = "2027-01-01";
+const LEAGUE = TEST_SEASON ? "Bandomoji lyga" : "Žiemos sezonas";
+const MONTHS = ["sausio","vasario","kovo","balandžio","gegužės","birželio","liepos","rugpjūčio","rugsėjo","spalio","lapkričio","gruodžio"];
+const MONTHS_NOM = ["Sausis","Vasaris","Kovas","Balandis","Gegužė","Birželis","Liepa","Rugpjūtis","Rugsėjis","Spalis","Lapkritis","Gruodis"];
+const $ = id => document.getElementById(id);
+const DATA_KEY = "sl27b-data-v4", SEEN_KEY = "sl27b-chat-seen-v4";
+/* Veiklą galima registruoti tik per LATE_DAYS dienas po jos (pvz., penktadienio – iki sekmadienio) */
+const LATE_DAYS = 2;
+const FINAL_LATE = 3; // po sezono kovo 31 d. veiklas galima įrašyti iki balandžio 3 d.
+/* Paskutinė diena, kurią dar galima registruoti (po sezono – kovo 31 d.) */
+/* Savaitės rodiniams: iki sezono – pirmoji sezono savaitė, po sezono – paskutinė */
+function seasonRefDay(){ const t = todayStr(); return t < START ? START : t > END ? END : t; }
+function lastLogDay(){ const t = todayStr(); return t > END ? END : t; }
+function seasonClosed(){ return todayStr() > addDays(END, FINAL_LATE); }
+function earliestDate(){ const t = todayStr(), e = addDays(t, t > END ? -FINAL_LATE : -LATE_DAYS); return e > START ? e : START; }
+
+/* ===== Priminimai telefone (Firebase Cloud Messaging) =====
+   Kol FIREBASE_CONFIG ir VAPID_KEY neįrašyti – priminimų funkcija nerodoma. */
+const FIREBASE_CONFIG = {apiKey:"AIzaSyDS_eyoZi5yZgEfLkRZ-LG74qddWNXd4KY", authDomain:"sporto-lyga-2027.firebaseapp.com", projectId:"sporto-lyga-2027", storageBucket:"sporto-lyga-2027.firebasestorage.app", messagingSenderId:"335895857551", appId:"1:335895857551:web:1d0b1af0cd78e51280a3fa"};
+const VAPID_KEY = "BJ1_Do63315d7GECWdnosjCUch5bv2k0_x-4JVbw4MrOJJxRibKAHQZ4Kkr4T4QRIj4rzSmZct0FGUTsTjM_dhk";           // Firebase → Cloud Messaging → Web Push certificates → Key pair
+const PUSH_KEY = "sl27b-push-v1", PUSH_TOK = "sl27b-push-tok", PUSH_AT = "sl27b-push-at";
+let pushSupported = false, pushBusy = false, fbMsg = null;
+function pushCapable(){ return !!(FIREBASE_CONFIG && VAPID_KEY) && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && (!IS_IOS || IS_STANDALONE); }
+function pushPlatform(){ return IS_IOS ? "ios" : IS_ANDROID ? "android" : "other"; }
+function loadFirebase(){
+  if(fbMsg) return fbMsg;
+  const v = "10.12.2", ld = src => new Promise((res,rej)=>{ const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
+  fbMsg = ld(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`)
+    .then(()=>ld(`https://www.gstatic.com/firebasejs/${v}/firebase-messaging-compat.js`))
+    .then(()=>{ if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG); return firebase.messaging(); });
+  fbMsg.catch(()=>{ fbMsg = null; });
+  return fbMsg;
+}
+async function pushToken(){
+  const reg = await navigator.serviceWorker.ready, m = await loadFirebase();
+  return m.getToken({vapidKey: VAPID_KEY, serviceWorkerRegistration: reg});
+}
+async function savePushToken(){
+  const token = await pushToken();
+  if(!token) throw new Error("token");
+  await apiPost({action:"pushSub", athlete:ME, token, platform:pushPlatform()});
+  lsSet(PUSH_TOK, token); lsSet(PUSH_AT, String(Date.now()));
+}
+/* Įjungiama tik paspaudus mygtuką (iPhone kitaip neleidžia paklausti leidimo) */
+async function enablePush(){
+  if(!ME || pushBusy) return; pushBusy = true; renderPush();
+  try{
+    const perm = await Notification.requestPermission();
+    if(perm !== "granted"){ lsSet(PUSH_KEY, "no"); return; }
+    await savePushToken(); lsSet(PUSH_KEY, "on");
+  }catch(_){ alert("Nepavyko įjungti priminimų. Pabandyk dar kartą vėliau."); }
+  finally{ pushBusy = false; renderPush(); }
+}
+async function disablePush(){
+  if(pushBusy) return; pushBusy = true; renderPush();
+  const t = lsGet(PUSH_TOK);
+  try{ if(t) await apiPost({action:"pushUnsub", token:t}); }catch(_){}
+  try{ const m = await loadFirebase(); await m.deleteToken(); }catch(_){}
+  lsSet(PUSH_KEY, "off"); lsSet(PUSH_TOK, ""); pushBusy = false; renderPush();
+}
+/* Kas kelias valandas žetonas atnaujinamas – iPhone jį kartais pameta */
+function refreshPush(){
+  if(!pushSupported || !ME || !pushCapable() || lsGet(PUSH_KEY) !== "on" || Notification.permission !== "granted" || pushBusy) return;
+  if(Date.now() - Number(lsGet(PUSH_AT) || 0) < 6*3600e3) return;
+  lsSet(PUSH_AT, String(Date.now()));
+  savePushToken().catch(()=>{});
+}
+function renderPush(){
+  const on = lsGet(PUSH_KEY) === "on", st = lsGet(PUSH_KEY), cap = pushCapable();
+  const perm = ("Notification" in window) ? Notification.permission : "denied";
+  $("push-card").hidden = !(pushSupported && cap && ME && !st && perm !== "denied");
+  $("push-on").disabled = pushBusy;
+  const sec = $("push-sec"); sec.hidden = !(pushSupported && FIREBASE_CONFIG && ME);
+  if(sec.hidden) return;
+  const btn = $("push-toggle"), txt = $("push-state");
+  btn.hidden = true; btn.disabled = pushBusy;
+  if(!cap) txt.textContent = IS_IOS && !IS_STANDALONE ? "Priminimai veikia tik įdiegtoje programėlėje (pridėtoje į pradžios ekraną)." : "Šis telefonas ar naršyklė priminimų nepalaiko.";
+  else if(perm === "denied") txt.textContent = "Priminimai užblokuoti telefono nustatymuose. Įjunk pranešimus „Sporto Lyga“ programėlei ir grįžk čia.";
+  else if(on && perm === "granted"){ txt.textContent = "Įjungta: bonuso dienos rytą (8–9 val.) ir vakare (20–21 val.), jei 2 dienas nieko neįrašei."; btn.hidden = false; btn.textContent = "Išjungti priminimus"; btn.className = "pc-on off"; }
+  else { txt.textContent = "Išjungta. Priminimai ateina bonuso dienos rytą ir vakare, jei 2 dienas nieko neįrašei."; btn.hidden = false; btn.textContent = "Įjungti priminimus"; btn.className = "pc-on"; }
+}
+
+let ME = null;
+let entries = [], feedLimit = 25, pendingDelete = null, busy = false;
+let calMonth = null, calSel = null;
+let likesSupported = true, reactSupported = false, reactOpen = null;
+const REACTIONS = ["💪","🤯","🖕","👍"];
+/* Žinutė su būsimu laiku (pvz., sveikinimas gruodžio 24 d. 10:00) rodoma tik atėjus tam laikui */
+function isDue(m){ const t = Date.parse(m.createdAt); return !(t > Date.now()); }
+let messages = [], chatSupported = true, pendingChatDelete = null, lastChatKey = "";
+/* Senesnės žinutės: rodomos paskutinės chatLimit; daugiau įkeliama mygtuku (iš serverio, jei reikia) */
+let olderMsgs = [], chatMoreServer = false, olderSupported = false, chatLimit = 100, loadingOlder = false;
+
+/* Lietuviškos daugiskaitos formos: [1, 2–9, 0/10–20] */
+function plural(n, f1, f2, f3){ const a=n%10, b=n%100; if(a===1 && b!==11) return f1; if(a>=2 && a<=9 && (b<12 || b>19)) return f2; return f3; }
+function pointsOf(sport, amount){ const s = SPORT[sport]; if(!s || !(amount>0)) return 0; return amount / s.per * s.pts; }
+function fmt(n){ const r = Math.round(n*10)/10; return (Number.isInteger(r) ? String(r) : r.toFixed(1)).replace(".", ","); }
+/* "1 taškas", "5 taškai", "10 taškų", "3,8 taško" */
+function tsk(n){ const r = Math.round(n*10)/10; const w = !Number.isInteger(r) ? "taško" : plural(Math.abs(r),"taškas","taškai","taškų"); return fmt(r)+" "+w; }
+/* Galininkas: "gauti 1 tašką / 5 taškus / 10 taškų / 2,5 taško" */
+function tskAcc(n){ const r = Math.round(n*10)/10; const w = !Number.isInteger(r) ? "taško" : plural(Math.abs(r),"tašką","taškus","taškų"); return fmt(r)+" "+w; }
+function fmtInt(n){ return Math.round(n).toLocaleString("lt-LT"); }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+const DAYS = Math.round((Date.parse(END+"T12:00:00Z") - Date.parse(START+"T12:00:00Z"))/864e5) + 1;
+function dayIndex(s){ return Math.round((Date.parse(s+"T12:00:00Z") - Date.parse(START+"T12:00:00Z"))/864e5); }
+function dayDiff(a,b){ return Math.round((Date.parse(b+"T12:00:00Z") - Date.parse(a+"T12:00:00Z"))/864e5); }
+function addDays(s,n){ const d=new Date(s+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function todayStr(){ return ymd(new Date()); }
+function prettyDate(s){ const [, m, d] = s.split("-").map(Number); return `${MONTHS[m-1]} ${d} d.`; }
+function amountText(sport, amount){ const s = SPORT[sport]; if(!s) return ""; return s.unit==="km" ? fmt(amount)+" km" : (amount>=60 ? fmt(amount/60)+" val." : Math.round(amount)+" min."); }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(_){} }
+function activeBonuses(){ return BONUSES; }
+/* Bonusas gali trukti kelias dienas (end) – tada skiriamas vieną kartą, pirmą dieną, kai įvykdoma sąlyga */
+function bEnd(b){ return b.end || b.date; }
+function inB(b, d){ return d >= b.date && d <= bEnd(b); }
+function bDates(b){ const o=[]; for(let d=b.date; d<=bEnd(b); d=addDays(d,1)) o.push(d); return o; }
+function bDateText(b){ if(!b.end) return prettyDate(b.date); const [,m1,d1]=b.date.split("-").map(Number), [,m2,d2]=b.end.split("-").map(Number); return m1===m2 ? `${MONTHS[m1-1]} ${d1}–${d2} d.` : `${prettyDate(b.date)} – ${prettyDate(b.end)}`; }
+function bonusOn(date){ return activeBonuses().find(b=>inB(b,date)) || null; }
+
+/* ---------- Duomenys (Google Sheets per Apps Script) ---------- */
+async function apiLoad(){
+  const r = await fetch(API_URL + "?t=" + Date.now());
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error || "load");
+  return j;
+}
+async function apiPost(body){
+  // text/plain, kad naršyklė nesiųstų CORS preflight užklausos
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error || "save");
+  return j;
+}
+function clean(list){
+  const LEGACY = {class:"hiit", padel:"games", basket:"games", ibike:"gym"}; // senų veiklų ID → naujos
+  return (list||[]).map(e=>({...e, reactions: (e.reactions && typeof e.reactions==='object') ? Object.fromEntries(Object.entries(e.reactions).filter(([n,v])=>ATHLETES.includes(n) && REACTIONS.includes(v))) : {}, sport: LEGACY[e.sport] || e.sport, amount:Number(e.amount), minutes:Number(e.minutes)||0, image:String(e.image||""), date:String(e.date||"").slice(0,10), note:String(e.note||"")}))
+    .filter(e=>e.id && ATHLETES.includes(e.athlete) && (SPORT[e.sport] || e.sport==="bonus") && e.amount>0 && /^\d{4}-\d{2}-\d{2}$/.test(e.date));
+}
+async function refresh(){
+  if(!API_URL){ $("status").textContent = "Lyga dar neprijungta prie duomenų bazės (trūksta API_URL)."; return; }
+  if(busy) return;
+  try{
+    const data = await apiLoad();
+    applyData(data);
+    lsSet(DATA_KEY, JSON.stringify(data));
+    const n = entries.filter(e=>e.sport!=="bonus").length;
+    if(Date.now() > statusHold) $("status").textContent = n ? `${n} ${plural(n,"veikla","veiklos","veiklų")} · atnaujinama automatiškai` : (todayStr() < START ? `Startas – ${prettyDate(START)} 00:00` : "Laukiama pirmos veiklos");
+    renderAll();
+    maybePostRecap();
+    renderPush(); refreshPush();
+  }catch(_){
+    $("status").textContent = "Nepavyko prisijungti prie lygos. Bandoma iš naujo…";
+  }
+}
+/* Pritaiko serverio duomenis (ir iš talpyklos, kad po perkrovimo iškart rodytų teisingas spalvas ir žaidėjus) */
+function applyData(data){
+    dataReady = true;
+    entries = clean(data.entries);
+    chatSupported = Array.isArray(data.messages);
+    olderSupported = data.olderV === 1;
+    const fresh = data.messages||[], freshIds = new Set(fresh.map(m=>m && m.id));
+    if(!olderMsgs.length) chatMoreServer = !!data.chatMore;
+    messages = [...olderMsgs.filter(m=>!freshIds.has(m.id)), ...fresh].filter(m=>m && m.id && (ATHLETES.includes(m.athlete) || m.athlete===BOT) && (m.text || m.image) && isDue(m))
+      .map(m=>({...m, likes:(Array.isArray(m.likes)?m.likes:[]).filter(n=>ATHLETES.includes(n))}));
+    pushSupported = data.pushV === 1;
+    likesSupported = data.likesV === 1;
+    reactSupported = data.reactV === 1;
+    imagesSupported = data.imgV === 1;
+    actImagesSupported = data.actImgV === 1;
+    editSupported = data.editV === 1;
+    replySupported = data.replyV === 1;
+    $("f-photo").hidden = !actImagesSupported;
+    colorsSupported = data.colorsV === 1;
+    PLAYER_COLORS = Object.fromEntries(Object.entries(data.colors||{}).filter(([n,v])=>ATHLETES.includes(n) && /^p\d{1,2}$/.test(v)));
+    if(ME) $("me-dot").style.background = col(ME);
+    if(!$("login").hidden) renderLoginStep();
+}
+
+/* ---------- Taškų elementai: veiklos + bonusai ----------
+   Bonuso pareiškimas saugomas kaip įrašas: sport "bonus", note "<bonuso id>:<rezultatas>" */
+function claimInfo(e){
+  const [bid, val] = e.note.split(":"); const b = BONUS[bid];
+  return {b, val:Number(val)};
+}
+function validClaim(e){ const {b,val} = claimInfo(e); return !!(b && b.kind==="claim" && activeBonuses().includes(b) && e.date===b.date && val >= b.min); }
+function sportEntries(){ return entries.filter(e=>e.sport!=="bonus" && !tooShort(e) && e.date >= START && e.date <= END); }
+function autoBonusAwards(){
+  const out = [];
+  for(const b of activeBonuses().filter(b=>b.kind==="auto")){
+    for(const a of ATHLETES) for(const bd of bDates(b)){
+      const day = sportEntries().filter(e=>e.athlete===a && e.date===bd);
+      if(!day.length) continue;
+      let ok = false, r = b.rule;
+      if(r.type==="km") ok = day.filter(e=>r.sports.includes(e.sport)).reduce((s,e)=>s+e.amount,0) >= r.min;
+      if(r.type==="minutes") ok = day.filter(e=>r.sports.includes(e.sport)).reduce((s,e)=>s+e.amount,0) >= r.min;
+      if(r.type==="sports") ok = new Set(day.map(e=>e.sport)).size >= r.min;
+      if(r.type==="points") ok = day.reduce((s,e)=>s+pointsOf(e.sport,e.amount),0) >= r.min;
+      if(r.type==="dayMinutes") ok = day.reduce((s,e)=>s+durOf(e),0) >= r.min;
+      if(r.type==="singleMinutes") ok = day.some(e=>durOf(e) >= r.min);
+      if(ok){ out.push({athlete:a, date:bd, b}); break; }
+    }
+  }
+  return out;
+}
+/* Vieningas sąrašas: {athlete, date, pts, kind:"sport"|"bonus", e?, b?} */
+function items(){
+  const list = sportEntries().map(e=>({athlete:e.athlete, date:e.date, pts:pointsOf(e.sport,e.amount), kind:"sport", e}));
+  const seen = new Set();
+  for(const e of entries.filter(e=>e.sport==="bonus")){
+    if(!validClaim(e)) continue;
+    const {b} = claimInfo(e); const key = e.athlete+"|"+b.id;
+    if(seen.has(key)) continue; seen.add(key);
+    list.push({athlete:e.athlete, date:e.date, pts:b.pts, kind:"bonus", b, e});
+  }
+  for(const w of autoBonusAwards()) list.push({athlete:w.athlete, date:w.date, pts:w.b.pts, kind:"bonus", b:w.b});
+  const act = new Set(active());
+  return list.filter(i=>act.has(i.athlete));
+}
+function hasBonus(athlete, b){ return items().some(i=>i.kind==="bonus" && i.athlete===athlete && i.b.id===b.id); }
+
+/* ---------- Laikrodis ---------- */
+/* Startas – START dienos vidurnaktis vietos laiku */
+function startMs(){ const [y,m,d] = START.split("-").map(Number); return new Date(y, m-1, d).getTime(); }
+function renderClock(){
+  const t = todayStr(), idx = dayIndex(t);
+  let big, lbl, pct;
+  if(t < START){
+    const ms = Math.max(0, startMs() - Date.now()), sec = Math.floor(ms/1000), p2 = n=>String(n).padStart(2,"0");
+    const d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    big = `${d} d. ${p2(h)} val. ${p2(m)} min. ${p2(s)} s.`; lbl = " iki starto"; pct = 0; }
+  else if(t > END && t <= addDays(END, FINAL_LATE)){ big = "Finišas"; lbl = ` · įrašyti dar galima iki ${prettyDate(addDays(END, FINAL_LATE)).replace("balandžio","bal.")}`; pct = 100; }
+  else if(t > END){ big = "Finišas"; lbl = " · galutiniai rezultatai"; pct = 100; }
+  else { const left = DAYS-idx-1; big = `Diena ${idx+1}`; lbl = ` iš ${DAYS} · liko ${left} ${plural(left,"diena","dienos","dienų")}`; pct = (idx+1)/DAYS*100; }
+  const b = document.createElement("b"); b.textContent = big;
+  $("clock").replaceChildren(b, document.createTextNode(lbl));
+  $("prog").style.width = pct+"%";
+}
+
+/* ---------- Turnyrinė lentelė ---------- */
+let boardMode = "season";
+function setBoardMode(m){ boardMode = m; $("bm-season").setAttribute("aria-pressed", m==="season"); $("bm-week").setAttribute("aria-pressed", m==="week"); renderAll(); }
+function renderBoard(allIn){
+  const ACT = active();
+  const wk = boardMode==="week", ws = weekStart(seasonRefDay());
+  const all = wk ? allIn.filter(it=>it.date>=ws && it.date<=addDays(ws,6)) : allIn;
+  const note = $("board-note"); note.hidden = !wk;
+  if(wk) note.textContent = `${shortRange(ws)} · ` + (ws < START ? "pirmoji sezono savaitė" : "taškai skaičiuojami nuo pirmadienio");
+  const pw = weekTotals(allIn, addDays(ws,-7)), mvp = (addDays(ws,-7) >= weekStart(START) && pw.length) ? pw[0][0] : null;
+  const by = Object.fromEntries(ACT.map(a=>[a,{pts:0,sports:{},bonus:0}]));
+  for(const it of all){
+    const r = by[it.athlete]; if(!r) continue; r.pts += it.pts;
+    if(it.kind==="bonus"){ r.bonus += it.pts; continue; }
+    const s = r.sports[it.e.sport] ||= {amount:0, pts:0}; s.amount += it.e.amount; s.pts += it.pts;
+  }
+  // Taškai suapvalinami iki 0,1 (kaip rodoma), kad vienodi taškai visada reikštų tą pačią vietą
+  for(const a of ACT) by[a].pts = Math.round(by[a].pts*10)/10;
+  const order = ACT.map((a,i)=>({a,i,...by[a]})).sort((x,y)=>y.pts-x.pts || x.a.localeCompare(y.a,"lt"));
+  const board = $("board"); board.innerHTML = "";
+  board.classList.toggle("compact", order.length >= 8);
+  if(!order.length){ const p=document.createElement("p"); p.className="sub"; p.style.margin="12px 0"; p.textContent="Dar niekas neprisijungė. Pasirink savo vardą ir spalvą – atsirasi lentelėje."; board.append(p); return; }
+  const top = order[0].pts || 1;
+  const shares = wk ? order.map(()=>0) : prizeShares(order);
+  let rank = 0, prev = null;
+  order.forEach((r,k)=>{
+    if(r.pts !== prev){ rank = k+1; prev = r.pts; }
+    const prize = shares[k];
+    const row = document.createElement("button"); row.type = "button";
+    row.className = "row" + (rank===1 && r.pts>0 ? " lead" : "");
+    row.addEventListener("click", ()=>openStats(r.a));
+    const color = col(r.a);
+    const parts = Object.entries(r.sports).sort((x,y)=>y[1].pts-x[1].pts).slice(0,3).map(([id,v])=>SPORT[id].name.split(" /")[0]+" "+amountText(id,v.amount));
+    if(r.bonus) parts.push(`★ bonusai +${tsk(r.bonus)}`);
+    row.innerHTML = `<div class="rank"></div><div class="who"><span class="dot"></span><span class="nm"></span><span class="streak"></span><span class="idle" hidden></span></div>
+      <div class="pts"><span class="v"></span><small>TŠK</small></div>
+      <div class="bar"><i></i></div>`;
+    row.querySelector(".rank").textContent = r.pts>0 ? rank : "–";
+    if(prize > 0){ const pz = document.createElement("small"); pz.className = "prize"; pz.textContent = euro(prize); row.querySelector(".rank").append(pz); row.classList.add("prized"); }
+    row.querySelector(".dot").style.background = color;
+    row.querySelector(".nm").textContent = r.a;
+    const st = streakOf(r.a).current;
+    if(st >= 2){ row.querySelector(".streak").textContent = `🔥 ${st}`; row.querySelector(".streak").title = `${st} ${plural(st,"diena","dienos","dienų")} iš eilės`; }
+    row.setAttribute("aria-label", `${r.pts>0 ? rank+" vieta" : "Be vietos"}${prize > 0 ? ` (prizas ${euro(prize)})` : ""}, ${r.a}, ${tsk(r.pts)}${st>=2?`, ${st} ${plural(st,"diena","dienos","dienų")} iš eilės`:""}. Atidaryti statistiką`);
+    row.querySelector(".v").textContent = fmt(r.pts);
+    row.querySelector(".bar i").style.cssText = `width:${r.pts/top*100}%;background:${color}`;
+    const idl = idleDays(r.a);
+    if(idl >= 3){ const el=row.querySelector(".idle"); el.hidden=false; el.textContent=`💤 ${idl} d.`; el.title=`Nesportavo ${idl} ${plural(idl,"dieną","dienas","dienų")} iš eilės`; }
+    board.append(row);
+  });
+  // Riba tarp prizinių ir kitų vietų
+  const prized = board.querySelectorAll(".row.prized");
+  if(prized.length && prized.length < order.length) prized[prized.length-1].classList.add("prize-last");
+}
+
+/* Prizai pagal dabartinę lentelę: lygiosios dalijasi užimamų vietų prizų suma po lygiai.
+   order – surikiuotas sąrašas su suapvalintais taškais; grąžina prizą kiekvienai eilutei. */
+function prizeShares(order){
+  const out = order.map(()=>0);
+  for(let k=0; k<order.length; ){
+    let j = k; while(j+1 < order.length && order[j+1].pts === order[k].pts) j++;
+    if(order[k].pts > 0){
+      let sum = 0; for(let q=k; q<=j; q++) sum += PRIZES[q] || 0;
+      const each = sum / (j-k+1);
+      for(let q=k; q<=j; q++) out[q] = each;
+    }
+    k = j+1;
+  }
+  return out;
+}
+/* "100 €", "37,5 €", "6,67 €" */
+function euro(v){ const r = Math.round(v*100)/100; return (Number.isInteger(r) ? String(r) : String(r).replace(".", ",")) + " €"; }
+
+/* ---------- Bonuso kortelė ---------- */
+function renderBonusCard(all){
+  const sec = $("bonus-sec"), t = todayStr(), y = addDays(t,-1);
+  const bs = activeBonuses();
+  const today = bs.find(b=>inB(b,t));
+  const lateClaim = !today && bs.find(b=>b.date===y && b.kind==="claim");
+  const b = today || lateClaim;
+  if(bonusImage && (!b || bonusImage.bid!==b.id)) bonusImage = null;
+  if(!b){ sec.hidden = true; return; }
+  // Jau gavęs šį bonusą žaidėjas kortelės nebemato
+  if(ME && all.some(i=>i.kind==="bonus" && i.athlete===ME && i.b.id===b.id)){ sec.hidden = true; sec.innerHTML = ""; sec.dataset.bid = ""; return; }
+  const live = !!(today || lateClaim);
+  const typing = $("b-val") && (sec.contains(document.activeElement) || $("b-val").value);
+  if((typing || (bonusImage && bonusImage.bid===b.id)) && sec.dataset.bid===b.id) return;
+  sec.dataset.bid = b.id;
+  const got = ATHLETES.filter(a=>all.some(i=>i.kind==="bonus" && i.athlete===a && i.b.id===b.id));
+  const card = document.createElement("div");
+  card.className = "bonus" + (live ? "" : " later");
+  const eb = document.createElement("div"); eb.className = "eyebrow2";
+  eb.textContent = today ? (b.end ? `★ Bonuso savaitgalis · ${bDateText(b)} · +${tsk(b.pts)}` : `★ Šiandien bonuso diena · +${tsk(b.pts)}`) : lateClaim ? `★ Vakar buvo bonuso diena · +${tsk(b.pts)}` : `★ Kita bonuso diena · ${prettyDate(b.date)} · +${tsk(b.pts)}`;
+  const h = document.createElement("h3"); h.textContent = b.title;
+  const p = document.createElement("p"); p.textContent = b.desc;
+  card.append(eb,h,p);
+  if(live){
+    const w = document.createElement("p"); w.className = "who-got";
+    w.textContent = got.length ? `Jau gavo: ${got.join(", ")}` : "Kol kas niekas negavo.";
+    if(b.kind==="auto"){
+      const n = document.createElement("p"); n.className = "who-got";
+      n.textContent = "Bonusas užskaitomas automatiškai, kai užregistruoji tos dienos veiklas.";
+      card.append(n, w);
+    } else {
+      card.append(w);
+      const f = document.createElement("form"); f.noValidate = true;
+      f.innerHTML = `<div class="posting-as">Pateikia: <b>${ME||"–"}</b></div><label class="full"><span></span><input id="b-val" type="number" inputmode="numeric" min="0" step="1"></label>
+        <div class="photo-row"><span class="hint" style="margin:0" id="b-photo-h"></span>
+          <label class="attach wide" id="b-attach"><input id="b-file" type="file" accept="image/*" hidden>📷 Pridėti nuotrauką <span>(privaloma)</span></label>
+          <div class="pending-img" id="b-pending" hidden><img id="b-thumb" alt=""><span>Nuotrauka paruošta</span><button type="button" class="link" id="b-unattach">Pašalinti</button></div></div>
+        <button class="primary" type="submit">Gauti +${tskAcc(b.pts)}</button><p class="msg" id="b-msg" role="status"></p>`;
+      f.querySelector("label span").textContent = b.field;
+      f.querySelector("#b-val").placeholder = String(b.min);
+      if(b.confirm){ f.querySelector("label.full").remove(); f.querySelector("button.primary").textContent = `${b.button} · +${tsk(b.pts)}`; }
+      f.querySelector("#b-photo-h").textContent = b.photo || "Pridėk nuotrauką kaip įrodymą.";
+      const showB = ()=>{ const has = bonusImage && bonusImage.bid===b.id; f.querySelector("#b-pending").hidden = !has; f.querySelector("#b-attach").hidden = !!has; if(has) f.querySelector("#b-thumb").src = bonusImage.data; };
+      f.querySelector("#b-file").addEventListener("change", async ev=>{
+        const file = ev.target.files[0]; if(!file) return;
+        const m = f.querySelector("#b-msg");
+        m.textContent = "Ruošiama nuotrauka…"; m.className = "msg";
+        try{ bonusImage = {bid:b.id, data: await compressImage(file, 1024, 160000)}; m.textContent = ""; }
+        catch(_){ bonusImage = null; m.textContent = "Šios nuotraukos nepavyko atidaryti. Pabandyk kitą (JPG arba PNG)."; m.className = "msg err"; }
+        ev.target.value = ""; showB();
+      });
+      f.querySelector("#b-unattach").addEventListener("click", ()=>{ bonusImage = null; showB(); });
+      showB();
+      f.addEventListener("submit", ev=>claimBonus(ev, b));
+      if(!lateClaim) card.append(f);
+      else { const n = document.createElement("p"); n.className="who-got"; n.textContent = "Rezultatą dar gali pateikti iki šios dienos pabaigos."; card.append(n, f); }
+    }
+  }
+  sec.replaceChildren(card); sec.hidden = false;
+}
+let bonusImage = null; // {bid, data} – bonuso įrodymo nuotrauka
+async function claimBonus(ev, b){
+  ev.preventDefault();
+  const athlete = ME, val = b.confirm ? 1 : parseInt($("b-val").value,10);
+  const m = $("b-msg"), say2 = (t,k)=>{ m.textContent=t; m.className="msg "+(k||""); };
+  if(!athlete) return say2("Pirmiausia prisijunk – pasirink savo vardą.","err");
+  if(hasBonus(athlete,b)) return say2(`${athlete} šį bonusą jau gavo.`,"err");
+  if(!(val >= b.min)) return say2(`Reikia bent ${fmtInt(b.min)} ${b.unitLabel||""}. Bonusas neskiriamas.`,"err");
+  if(val > (b.max||200000)) return say2("Skaičius per didelis. Pasitikrink.","err");
+  const img = bonusImage && bonusImage.bid===b.id ? bonusImage.data : null;
+  if(!img) return say2("Pridėk nuotrauką – be jos bonusas neužskaitomas.","err");
+  const btn = ev.target.querySelector("button.primary"); btn.disabled = true; busy = true; say2("Saugoma su nuotrauka…");
+  try{
+    const r = await apiPost({action:"add", athlete, sport:"bonus", amount:1, date:b.date, note:`${b.id}:${val}`, image:img});
+    if(r && r.image) IMG_CACHE[r.image] = img;
+    bonusImage = null;
+    say2(`Užskaityta: +${tsk(b.pts)} (${athlete})`,"ok");
+  }catch(e){ const er = String(e && e.message); if(er==="duplicate"){ bonusImage = null; return say2(`${athlete} šį bonusą jau gavo.`,"err"); } say2(er==="photo" ? "Pridėk nuotrauką – be jos bonusas neužskaitomas." : "Nepavyko išsaugoti. Bandyk dar kartą.","err"); btn.disabled = false; }
+  finally{ busy = false; refresh(); }
+}
+
+/* ---------- Kalendorius ---------- */
+function renderCalendar(all){
+  const t = todayStr();
+  if(!calMonth) calMonth = t.slice(0,7);
+  if(!calSel) calSel = t;
+  const [Y, M] = calMonth.split("-").map(Number);
+  $("cal-title").textContent = `${MONTHS_NOM[M-1]} ${Y}`;
+  const grid = $("cal-grid"); grid.innerHTML = "";
+  ["Pr","An","Tr","Kt","Pn","Št","Sk"].forEach(w=>{ const d=document.createElement("div"); d.className="wc-d"; d.textContent=w; grid.append(d); });
+  const first = new Date(Y, M-1, 1), lead = (first.getDay()+6)%7, days = new Date(Y, M, 0).getDate();
+  const nb = activeBonuses().filter(b=>bEnd(b) >= t).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const isNext = ds => !!(nb && inB(nb,ds) && ds >= t);
+  const byDay = {};
+  for(const it of all){ (byDay[it.date] ||= new Set()).add(it.athlete); }
+  for(let k=0;k<lead;k++){ const d=document.createElement("div"); d.className="day out"; grid.append(d); }
+  for(let d=1; d<=days; d++){
+    const ds = `${Y}-${String(M).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "day" + (ds===t?" today":"") + (ds>t?" future":"") + (bonusOn(ds)?" bonusday":"") + (isNext(ds)?" nextbonus":"") + (ds===calSel?" sel":"");
+    const who = byDay[ds] ? active().filter(a=>byDay[ds].has(a)) : [];
+    btn.setAttribute("aria-label", `${prettyDate(ds)}${bonusOn(ds)?(isNext(ds)?", artimiausia bonuso diena":", bonuso diena"):""}${who.length?", sportavo: "+who.join(", "):""}`);
+    btn.innerHTML = `<span class="dn">${d}</span><span class="dots"></span>`;
+    const dots = btn.querySelector(".dots");
+    who.forEach(a=>{ const i=document.createElement("i"); i.style.background=col(a); dots.append(i); });
+    btn.addEventListener("click",()=>{ calSel = ds; renderCalendar(items()); });
+    grid.append(btn);
+  }
+  // Dienos detalės
+  const det = $("cal-detail"); det.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = prettyDate(calSel) + (calSel===t ? " · šiandien" : ""); det.append(h);
+  const b = bonusOn(calSel);
+  if(b) det.append(bonusBox(b, all, t));
+  const dayItems = all.filter(i=>i.date===calSel).sort((x,y)=>ATHLETES.indexOf(x.athlete)-ATHLETES.indexOf(y.athlete) || (x.kind==="bonus") - (y.kind==="bonus"));
+  if(!dayItems.length){ const p=document.createElement("p"); p.className="sub"; p.style.margin="0"; p.textContent = calSel > t ? "Ši diena dar neatėjo." : "Šią dieną niekas nesportavo."; det.append(p); return; }
+  const ul = document.createElement("ul");
+  for(const it of dayItems){
+    const li = document.createElement("li");
+    li.innerHTML = '<span><i class="dot"></i><span></span></span><b></b>';
+    li.querySelector(".dot").style.background = col(it.athlete);
+    li.querySelector("span span").textContent = it.kind==="bonus" ? `${it.athlete} · ★ ${it.b.title}` : `${it.athlete} · ${SPORT[it.e.sport].name} ${amountText(it.e.sport,it.e.amount)}`;
+    li.querySelector("b").textContent = "+"+fmt(it.pts);
+    ul.append(li);
+  }
+  det.append(ul);
+}
+function bonusBox(b, all, t){
+  const box = document.createElement("div"); box.className = "bbox";
+  const got = ATHLETES.filter(a=>all.some(i=>i.kind==="bonus" && i.athlete===a && i.b.id===b.id));
+  const how = b.kind==="auto" ? (b.end ? `Užskaitoma automatiškai pagal ${bDateText(b)} užregistruotas veiklas (užtenka vienos dienos).` : "Užskaitoma automatiškai pagal tą dieną užregistruotas veiklas.") : (b.confirm ? "Pažymėk bonuso kortelėje programėlės viršuje – tą arba kitą dieną." : `Įvesk savo rezultatą (${b.field.toLowerCase()}) bonuso kortelėje programėlės viršuje – tą arba kitą dieną.`);
+  box.innerHTML = '<div class="bk"></div><div class="bt"></div><div class="bd"></div><div class="bh"></div><div class="bg"></div>';
+  box.querySelector(".bk").textContent = `★ ${b.end ? "Bonuso savaitgalis · "+bDateText(b) : "Bonuso diena"} · +${tsk(b.pts)}`;
+  box.querySelector(".bt").textContent = b.title;
+  box.querySelector(".bd").textContent = b.desc;
+  box.querySelector(".bh").textContent = how;
+  box.querySelector(".bg").textContent = b.date > t ? "" : (got.length ? `Gavo: ${got.join(", ")}` : "Šio bonuso niekas negavo.");
+  return box;
+}
+function shiftMonth(n){
+  const [Y,M] = calMonth.split("-").map(Number); const d = new Date(Y, M-1+n, 1);
+  calMonth = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCalendar(items());
+}
+
+/* ---------- Grafikas ---------- */
+let chartPick = null;
+function renderChart(all){
+  const t = todayStr();
+  const chart = $("chart"), legend = $("legend");
+  legend.innerHTML = "";
+  const ACT = active();
+  if(all.length === 0){
+    chart.innerHTML = '<div class="empty">Taškų dar nėra. Užregistruok pirmą veiklą ir lenktynės prasidės.</div>';
+    return;
+  }
+  const first = all.reduce((m,e)=>e.date<m?e.date:m, START);
+  const lastDate = t > END ? END : t;
+  const span = Math.max(7, dayDiff(first, lastDate));
+  const last = Math.max(0, Math.min(dayDiff(first, lastDate), span));
+  const daily = ACT.map(()=>new Array(span+1).fill(0));
+  for(const it of all){ const ai = ACT.indexOf(it.athlete); const d = dayDiff(first, it.date); if(ai>=0 && d>=0 && d<=span) daily[ai][d] += it.pts; }
+  const cum = daily.map(arr=>{ let s=0; return arr.map(v=>s+=v); });
+  // Ryškiai: top 5, aš ir pasirinktas žaidėjas; kiti – pilki
+  const rank = ACT.map((a,i)=>[i,cum[i][last]]).sort((x,y)=>y[1]-x[1]);
+  if(chartPick && !ACT.includes(chartPick)) chartPick = null;
+  const hi = chartPick ? new Set([ACT.indexOf(chartPick)]) : new Set(rank.slice(0,5).map(r=>r[0]));
+  const maxV = Math.max(1, ...cum.map(c=>c[last]));
+  const step = niceStep(maxV/4), yMax = Math.ceil(maxV/step)*step;
+  const W=600,H=320,L=44,R=118,T=14,B=30, pw=W-L-R, ph=H-T-B;
+  const x = d => L + d/span*pw, y = v => T + ph - v/yMax*ph;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sukaupti taškai pagal sportininką">`;
+  for(let v=0; v<=yMax+1e-9; v+=step){
+    svg += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+    svg += `<text x="${L-6}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${fmt(v)}</text>`;
+  }
+  [[0, first], [last, lastDate]].forEach(([d,ds],k)=>{
+    const [, m, dd] = ds.split("-").map(Number);
+    const l = MONTHS[m-1].charAt(0).toUpperCase()+MONTHS[m-1].slice(1)+" "+dd;
+    svg += `<text x="${x(d)}" y="${H-6}" text-anchor="${k===0?"start":"end"}" font-size="14" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${l}</text>`;
+  });
+  const line = (i, c, w, op) => `<polyline points="${c.slice(0,last+1).map((v,d)=>`${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${c===null?"":w}" stroke-width="${op}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  cum.forEach((c,i)=>{ if(!hi.has(i)) svg += `<polyline points="${c.slice(0,last+1).map((v,d)=>`${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--muted)" stroke-opacity=".28" stroke-width="1.5" stroke-linejoin="round"/>`; });
+  // Vardai linijų galuose (nepersidengia)
+  const labs = [...hi].map(i=>({i, y:y(cum[i][last])})).sort((a,b)=>a.y-b.y);
+  for(let k=1;k<labs.length;k++) if(labs[k].y - labs[k-1].y < 20) labs[k].y = labs[k-1].y + 20;
+  const over = labs.length ? labs[labs.length-1].y - (T+ph) : 0; if(over > 0) labs.forEach(l=>l.y -= over);
+  [...hi].forEach(i=>{
+    const c = cum[i], mine = ACT[i]===chartPick;
+    svg += `<polyline points="${c.slice(0,last+1).map((v,d)=>`${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${col(ACT[i])}" stroke-width="${mine?3.2:2.4}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    svg += `<circle cx="${x(last)}" cy="${y(c[last])}" r="3.8" fill="${col(ACT[i])}"/>`;
+  });
+  labs.forEach(l=>{
+    const a = ACT[l.i];
+    svg += `<line x1="${x(last)+5}" y1="${y(cum[l.i][last])}" x2="${x(last)+12}" y2="${l.y}" stroke="${col(a)}" stroke-width="1"/>`;
+    svg += `<text x="${x(last)+15}" y="${l.y+6}" font-size="17" font-weight="${a===ME?800:700}" fill="${col(a)}" font-family="Inter, sans-serif">${a}</text>`;
+  });
+  chart.innerHTML = svg + "</svg>";
+  // Top 5 (numatyta) arba vienas pasirinktas žaidėjas
+  const p = document.createElement("span"); p.className = "lg-note"; p.textContent = "Paryškink:"; legend.append(p);
+  const t5 = document.createElement("button"); t5.type="button"; t5.className="lg-btn"+(chartPick?"":" on"); t5.textContent="Top 5";
+  t5.onclick=()=>{ chartPick = null; renderChart(items()); }; legend.append(t5);
+  rank.map(r=>ACT[r[0]]).forEach(a=>{ const bt=document.createElement("button"); bt.type="button"; bt.className="lg-btn"+(a===chartPick?" on":""); bt.innerHTML='<span class="dot"></span>'; bt.firstChild.style.background=col(a); bt.append(a);
+    bt.onclick=()=>{ chartPick = chartPick===a ? null : a; renderChart(items()); }; legend.append(bt); });
+}
+function niceStep(raw){ const p = Math.pow(10, Math.floor(Math.log10(raw||1))); const m = raw/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; }
+
+/* ---------- Taisyklės ---------- */
+function renderRules(){
+  let h = "<thead><tr><th>Veikla</th><th>Už</th><th>Mažiausiai</th><th style='text-align:right'>Taškai</th></tr></thead><tbody>";
+  for(const s of SPORTS) h += `<tr><td>${s.name}${s.desc ? `<br><small style="color:var(--muted)">${s.desc}</small>` : ""}</td><td>${s.unit==="km" ? s.per+" km" : "1 val."}</td><td>${minText(s.id)}</td><td class="n">${fmt(s.pts)}</td></tr>`;
+  $("rules").innerHTML = h + "</tbody>";
+  const ul = $("bonus-list"); ul.innerHTML = "";
+  for(const b of BONUSES){
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="d"></span><b></b><span class="n" style="font-weight:700;white-space:nowrap"></span><span class="x"></span>';
+    li.querySelector(".d").textContent = bDateText(b);
+    li.querySelector("b").textContent = b.title;
+    li.querySelector(".n").textContent = `+${b.pts}`;
+    li.querySelector(".x").textContent = b.desc + (b.kind==="auto" ? " Užskaitoma automatiškai." : b.confirm ? " Pažymėk bonuso kortelėje programėlės viršuje tą arba kitą dieną." : " Rezultatą įvesk bonuso kortelėje programėlės viršuje tą arba kitą dieną.");
+    ul.append(li);
+  }
+}
+
+/* ---------- Forma ---------- */
+function setupForm(){
+  const fs = $("f-sport"), ff = $("feed-filter");
+  fs.innerHTML = SPORTS.map(s=>`<option value="${s.id}">${s.name}${s.desc ? ` (${s.desc})` : ""}</option>`).join("");
+  const t = todayStr();
+  $("f-date").value = dateDefault = lastLogDay(); $("f-date").max = lastLogDay(); $("f-date").min = earliestDate();
+  // iPhone neleidžia apriboti datos pasirinkimo, todėl netinkama data iškart pataisoma
+  $("f-date").addEventListener("change", ()=>{
+    const d = $("f-date").value, today = lastLogDay(), min = earliestDate();
+    // Data nekeičiama tyliai – tik iškart parodoma klaida (išsaugoti vis tiek nepavyks)
+    if(d && d > today) say("Negalima registruoti veiklos ateityje – pasirink šiandienos ar ankstesnę datą.","err");
+    else if(d && d < min) say(`Per vėlu: veiklą galima užregistruoti tik per ${LATE_DAYS} dienas (anksčiausia data – ${prettyDate(min)}).`,"err");
+    else say("");
+  });
+  fs.addEventListener("change",()=>{ $("f-amount").value=""; $("f-min").value=""; syncDur(); updatePreview(); });
+  for(const id of ["f-h","f-m"]){ $(id).addEventListener("input",()=>{ syncDur(); updatePreview(); }); $(id).addEventListener("blur",()=>{ normDur(); updatePreview(); }); }
+  $("f-amount").addEventListener("input",updatePreview);
+  $("f-min").addEventListener("input",updatePreview);
+  ff.addEventListener("change",()=>{ feedLimit=25; renderFeed(items()); });
+  $("more").addEventListener("click",()=>{ feedLimit+=25; renderFeed(items()); });
+  $("form").addEventListener("submit",onSubmit);
+  $("f-pre-rules").addEventListener("click",()=>$("info-btn").click());
+  $("f-pre-cal").addEventListener("click",()=>showTab("cal"));
+  $("cal-prev").addEventListener("click",()=>shiftMonth(-1));
+  $("cal-next").addEventListener("click",()=>shiftMonth(1));
+  updatePreview();
+}
+/* Programėlė gali likti atidaryta per naktį: jei data nekeista ranka, ji perkeliama į naują dieną */
+let dateDefault = null;
+function syncDefaultDate(){
+  // Iki sezono starto vietoj formos rodoma kortelė (forma atsiranda sausio 1 d. 00:00)
+  const pre = todayStr() < START; $("f-pre").hidden = !pre; $("f-card").hidden = pre;
+  const d = lastLogDay(), inp = $("f-date");
+  inp.min = earliestDate(); inp.max = d;
+  if(!editing && d !== dateDefault && (!inp.value || inp.value === dateDefault || inp.value > d)) inp.value = d;
+  dateDefault = d;
+}
+let confirmSig = null;
+/* Įprastos ribos vienai veiklai: viršijus – paprašoma patvirtinti */
+const LIMITS = {run:45, walk:40, bike:200, swim:6, gym:180, games:240, dance:180, hiit:150, martial:180, xc:300, ski:360, hunt:600};
+/* Tikrinimas rašant: ar skaičius atrodo tikėtinas (pvz., 1,5 vietoj 90 min., metrai vietoj km) */
+function checkAmount(sport, amount){
+  const s = SPORT[sport]; if(!s || !(amount>0)) return null;
+  const mn = MINS[sport];
+  if(s.unit==="min" && amount < 10) return {block:true, text:`Mažiausiai ${minText(sport)} Gal turėjai omeny ${fmt(amount)} val.?`, fix:Math.round(amount*60), fixText:`Pataisyti į ${durText(Math.round(amount*60))}`};
+  if(mn!=null && amount < mn - 1e-9) return {block:true, text:`Per trumpa veikla. Užskaitoma nuo ${minText(sport)}`};
+  if(s.unit==="min"){
+    if(!Number.isInteger(amount)) return {text:"Trukmę įvesk sveikomis minutėmis.", fix:Math.round(amount), fixText:`Pataisyti į ${durText(Math.round(amount))}`};
+  }
+  if(sport==="swim" && amount >= 100) return {text:`${fmt(amount)} km plaukimo? Atrodo, kad įvedei metrais.`, fix:Math.round(amount)/1000, fixText:`Pataisyti į ${fmt(amount/1000)} km`};
+  if((sport==="run" || sport==="walk") && amount >= 1000) return {text:`${fmt(amount)} km? Atrodo, kad įvedei metrais arba žingsniais.`, fix:Math.round(amount/10)/100, fixText:`Pataisyti į ${fmt(amount/1000)} km`};
+  const lim = LIMITS[sport] || (s.unit==="km" ? 60 : 240);
+  if(amount > lim) return {text:`${amountText(sport, amount)} – daugiau nei įprasta vienai veiklai. Pasitikrink.`};
+  return null;
+}
+/* Trukmės (min.) tikrinimas nuotolio veikloms: tempas turi būti tikėtinas */
+const PACE = {run:[2.8, 15], walk:[6, 25], bike:[1, 12], swim:[10, 60]}; // min/km: [greičiausiai, lėčiausiai]
+function checkMinutes(sport, amount, mins){
+  const s = SPORT[sport]; if(!s || s.unit!=="km" || !(amount>0) || !(mins>0)) return null;
+  if(mins < 10) return {block:true, text:`${fmt(mins)} min. – per trumpai. Gal turėjai omeny ${fmt(mins)} val.?`, fix:Math.round(mins*60), fixText:`Pataisyti į ${durText(Math.round(mins*60))}`, field:"f-min"};
+  if(!Number.isInteger(mins)) return {text:"Trukmę įvesk sveikomis minutėmis.", fix:Math.round(mins), fixText:`Pataisyti į ${durText(Math.round(mins))}`, field:"f-min"};
+  const pace = mins/amount, [fast, slow] = PACE[sport] || [0, 999];
+  if(pace < fast) return {text:`${fmt(amount)} km per ${durText(mins)} – labai greitai${sport==="walk" ? " ėjimui (gal tai buvo bėgimas?)" : ""}. Pasitikrink.`};
+  if(pace > slow) return {text:`${fmt(amount)} km per ${durText(mins)} – labai lėtai. Pasitikrink trukmę.`};
+  return null;
+}
+function readMins(){ return parseFloat(String($("f-min").value).replace(",", ".")); }
+/* Trukmė įvedama valandomis ir minutėmis; skaičiuojama minutėmis (min. veikloms – f-amount, km veikloms – f-min) */
+function durTarget(){ return SPORT[$("f-sport").value].unit==="km" ? $("f-min") : $("f-amount"); }
+function num(v){ const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : 0; }
+function syncDur(){
+  const h = $("f-h").value.trim(), m = $("f-m").value.trim();
+  const total = num(h)*60 + num(m);
+  durTarget().value = (h || m) && total > 0 ? String(Math.round(total*100)/100) : "";
+}
+function setDur(total){
+  total = Number(total);
+  if(!(total > 0)){ $("f-h").value = ""; $("f-m").value = ""; durTarget().value = ""; return; }
+  total = Math.round(total);
+  $("f-h").value = total >= 60 ? String(Math.floor(total/60)) : "";
+  $("f-m").value = String(total % 60);
+  durTarget().value = String(total);
+}
+function normDur(){ // pvz. 0 val. 225 min. -> 3 val. 45 min.
+  const total = num($("f-h").value)*60 + num($("f-m").value);
+  if(total > 0 && Number.isInteger(total) && (num($("f-m").value) >= 60 || !Number.isInteger(num($("f-h").value)))) setDur(total);
+}
+function updateWarn(){
+  const sport = $("f-sport").value, amount = parseFloat(String($("f-amount").value).replace(",", "."));
+  const w = checkAmount(sport, amount) || checkMinutes(sport, amount, readMins());
+  $("f-warn").hidden = !w;
+  if(!w) return;
+  $("f-warn").classList.toggle("block", !!w.block);
+  $("f-warn-t").textContent = w.text;
+  const fx = $("f-fix"); fx.hidden = w.fix == null;
+  if(w.fix != null){ const fid = w.field || "f-amount"; fx.textContent = w.fixText; fx.onclick = ()=>{ $(fid).value = String(w.fix); if(fid==="f-min" || SPORT[sport].unit==="min"){ setDur(w.fix); $("f-m").focus(); } else $(fid).focus(); updatePreview(); }; }
+}
+function updatePreview(){
+  if(confirmSig){ confirmSig = null; $("f-submit").textContent = submitLabel(); say(""); }
+  updateWarn();
+  const s = SPORT[$("f-sport").value];
+  $("f-unit").textContent = "Atstumas (km)";
+  $("f-amount-l").hidden = s.unit!=="km";
+  $("f-amount").placeholder = s.unit==="km" ? "10" : "60";
+  $("f-amount").step = s.unit==="km" ? "0.01" : "1";
+  $("f-rule").textContent = (s.unit==="km" ? `${tsk(s.pts)} už ${s.per} km` : `${tsk(s.pts)} už valandą`) + ` · nuo ${minText(s.id)}`;
+  $("f-pts").textContent = fmt(pointsOf(s.id, parseFloat(String($("f-amount").value).replace(",", "."))));
+}
+/* Dublikatas: tas pats žaidėjas, veikla, data, atstumas/trukmė (ir trukmė nuotolio veikloms). Tokia veikla neišsaugoma. */
+function findDuplicate(athlete, sport, amount, mins, date, skipId){
+  return entries.find(e=>e.id!==skipId && e.athlete===athlete && e.sport===sport && e.date===date
+    && Math.abs(e.amount-amount) < 1e-9 && Math.round(e.minutes||0) === Math.round(mins||0)) || null;
+}
+function dupText(sport, amount, mins, date){
+  return `Tokia veikla jau užregistruota: ${SPORT[sport].name.toLowerCase()} ${amountText(sport, amount)}${mins ? ` per ${durText(mins)}` : ""}, ${prettyDate(date)} Ta pati veikla dukart neužskaitoma.`;
+}
+function say(text, kind){ const m=$("f-msg"); m.textContent=text; m.className="msg "+(kind||""); }
+async function onSubmit(ev){
+  ev.preventDefault();
+  const athlete=ME, sport=$("f-sport").value, date=$("f-date").value, note=$("f-note").value.trim();
+  const amount=parseFloat(String($("f-amount").value).replace(",", "."));
+  const t = todayStr(), km = SPORT[sport].unit==="km";
+  if(!athlete) return say("Pirmiausia prisijunk – pasirink savo vardą.","err");
+  if(!(amount>0)){ (km ? $("f-amount") : $("f-h")).focus(); return say(km ? "Įvesk atstumą kilometrais." : "Įvesk veiklos trukmę (valandas ir/ar minutes).","err"); }
+  if(km ? amount>300 : amount>720) return say("Skaičius per didelis vienai veiklai. Pasitikrink.","err");
+  const mins = km ? readMins() : amount;
+  if(km && !(mins>0)){ $("f-h").focus(); return say("Įvesk veiklos trukmę (valandas ir/ar minutes).","err"); }
+  if(km && mins > 720) return say("Trukmė per didelė vienai veiklai. Pasitikrink.","err");
+  const chk = checkAmount(sport, amount) || checkMinutes(sport, amount, mins);
+  if(chk && chk.block) return say(chk.text, "err");
+  const sig = [sport, amount, mins, date].join("|");
+  if(chk && confirmSig !== sig){
+    confirmSig = sig;
+    $("f-submit").textContent = "Taip, viskas teisinga";
+    return say(`Ar tikrai ${amountText(sport, amount)}${km ? ` per ${durText(mins)}` : ""} (${SPORT[sport].name.toLowerCase()})? Jei teisingai – spausk dar kartą.`, "err");
+  }
+  if(!date) return say("Pasirink datą.","err");
+  if(date > t) return say("Negalima registruoti veiklos ateityje.","err");
+  if(date < START) return say(`Lyga prasideda ${prettyDate(START)} – ankstesnės veiklos neužskaitomos.`,"err");
+  if(date < earliestDate()) return say(`Per vėlu: veiklą galima užregistruoti tik per ${LATE_DAYS} dienas (anksčiausia data – ${prettyDate(earliestDate())}).`,"err");
+  if(date > END) return say("Lyga jau baigėsi.","err");
+  if(!API_URL) return say("Lyga dar neprijungta prie duomenų bazės.","err");
+  const dup = findDuplicate(athlete, sport, amount, km ? Math.round(mins) : 0, date, editing && editing.id);
+  if(dup){ confirmSig = null; $("f-submit").textContent = submitLabel(); return say(dupText(sport, amount, km ? mins : 0, date), "err"); }
+  confirmSig = null; $("f-submit").textContent = submitLabel();
+  $("f-submit").disabled = true; busy = true; say("Saugoma…");
+  try{
+    const act = editing ? "edit" : "add";
+    const body = km ? {action:act, athlete, sport, amount, minutes:Math.round(mins), date, note} : {action:act, athlete, sport, amount, date, note};
+    if(editing){ body.id = editing.id; if(editRemoveImage && !pendingActImage) body.removeImage = true; }
+    const img = actImagesSupported ? pendingActImage : null;
+    if(img){ body.image = img; say("Saugoma su nuotrauka…"); }
+    const r = await apiPost(body);
+    if(img && r && r.image) IMG_CACHE[r.image] = img;
+    if(editing){
+      const e = entries.find(x=>x.id===editing.id);
+      if(e) Object.assign(e, {sport, amount, minutes: km ? Math.round(mins) : 0, date, note, image: (r && r.image) || ""});
+      exitEdit(); showTab("feed"); $("status").textContent = "Pakeitimai išsaugoti ✓"; statusHold = Date.now() + 4000;
+    } else {
+      say(`Užskaityta: +${tsk(pointsOf(sport,amount))} (${athlete})`,"ok");
+      $("f-amount").value=""; $("f-min").value=""; $("f-h").value=""; $("f-m").value=""; $("f-note").value=""; clearActImage(); updatePreview(); $("f-warn").hidden = true;
+    }
+  }catch(e){
+    const er = String(e && e.message);
+    say(er==="duplicate" ? dupText(sport, amount, km ? mins : 0, date) : er==="too_short" ? `Per trumpa veikla. Užskaitoma nuo ${minText(sport)}` : er==="not_found" ? "Šios veiklos nebėra – gal ji ištrinta." : er==="busy" ? "Serveris šiuo metu užimtas. Pabandyk po minutės." : er==="late" ? `Per vėlu: veiklą galima užregistruoti tik per ${LATE_DAYS} dienas.` : er==="future" ? "Negalima registruoti veiklos ateityje." : "Nepavyko išsaugoti. Patikrink ryšį ir bandyk dar kartą.","err");
+  }finally{ $("f-submit").disabled = false; busy = false; refresh(); }
+}
+
+/* ---------- Veiklų sąrašas ---------- */
+function renderFeed(all){
+  const f = $("feed-filter").value;
+  const list = all.filter(i=>!f || i.athlete===f).sort((a,b)=> b.date.localeCompare(a.date) || String((b.e&&b.e.createdAt)||"").localeCompare(String((a.e&&a.e.createdAt)||"")));
+  const ul = $("feed"); ul.innerHTML = "";
+  if(!list.length){
+    const li = document.createElement("li"); const d = document.createElement("div");
+    d.className = "m"; d.style.gridColumn = "1/-1";
+    d.textContent = f ? `${f}: dar nėra užregistruotų veiklų.` : "Kol kas nieko neužregistruota. Pirmas bėgimas, važiavimas ar treniruotė atsiras čia.";
+    li.append(d); ul.append(li);
+  }
+  for(const it of list.slice(0,feedLimit)){
+    const li = document.createElement("li");
+    li.innerHTML = `<div><div class="t"></div><div class="m"></div></div><div class="p"></div><div class="m note" style="grid-column:1"></div><div class="acts"></div><div class="reacts"></div>`;
+    if(it.kind==="bonus"){
+      li.querySelector(".t").textContent = `${it.athlete} · ★ ${it.b.title}`;
+      li.querySelector(".m").textContent = `${prettyDate(it.date)} · bonusas` + (it.e ? (it.b.confirm ? " · 🍺" : ` · ${it.b.field.toLowerCase()}: ${fmtInt(claimInfo(it.e).val)}`) : " · automatiškai");
+      if(it.e && it.e.image){
+        const ib = document.createElement("button"); ib.type="button"; ib.className="imgbtn"; ib.textContent="📷 Nuotrauka";
+        ib.onclick = ()=>openImage(it.e, ib, `${it.athlete} · ★ ${it.b.title}`);
+        li.querySelector(".note").append(ib);
+      }
+    } else {
+      const e = it.e, s = SPORT[e.sport];
+      li.querySelector(".t").textContent = `${e.athlete} · ${s.name}`;
+      li.querySelector(".m").textContent = `${prettyDate(e.date)} · ${amountText(e.sport,e.amount)}` + (s.unit==="km" && e.minutes ? ` · ${durText(e.minutes)} · ${paceText(e)}` : "");
+      const nt = li.querySelector(".note");
+      nt.textContent = e.note || "";
+      if(e.image){
+        if(e.note) nt.append(document.createElement("br"));
+        const ib = document.createElement("button"); ib.type="button"; ib.className="imgbtn"; ib.textContent="📷 Nuotrauka";
+        ib.onclick = ()=>openImage(e, ib, `${e.athlete} · ${s.name} · ${prettyDate(e.date)}`);
+        nt.append(ib);
+      }
+    }
+    li.querySelector(".p").textContent = "+"+fmt(it.pts);
+    const rx = li.querySelector(".reacts");
+    if(it.e && reactSupported){
+      const r = it.e.reactions || {}, open = reactOpen === it.e.id;
+      for(const em of REACTIONS){
+        const who = Object.keys(r).filter(n=>r[n]===em), mine = r[ME]===em;
+        if(!who.length && !open) continue;
+        const b = document.createElement("button"); b.type="button";
+        b.className = "react"+(mine?" on":"")+(who.length?"":" pick");
+        b.setAttribute("aria-pressed", mine?"true":"false");
+        b.title = who.length ? who.join(", ") : "Reaguoti";
+        b.setAttribute("aria-label", `${em} ${who.length}${who.length?": "+who.join(", "):""}`);
+        b.innerHTML = '<span></span><span class="c"></span>';
+        b.firstChild.textContent = em; b.lastChild.textContent = who.length ? String(who.length) : "";
+        b.onclick = ()=>{ reactOpen = null; react(it.e.id, em); };
+        rx.append(b);
+      }
+      if(!open){
+        const a = document.createElement("button"); a.type = "button"; a.className = "react add";
+        a.textContent = r[ME] ? "Keisti" : "＋ Reaguoti"; a.setAttribute("aria-label","Reaguoti į veiklą");
+        a.onclick = ()=>{ reactOpen = it.e.id; renderFeed(items()); };
+        rx.append(a);
+      }
+    } else rx.remove();
+    const acts = li.querySelector(".acts");
+    if(it.e && it.athlete===ME){
+      const id = it.e.id;
+      if(pendingDelete === id){
+        const y=document.createElement("button"); y.className="link danger"; y.textContent="Taip, ištrinti"; y.onclick=()=>remove(id);
+        const n=document.createElement("button"); n.className="link"; n.textContent="Palikti"; n.onclick=()=>{pendingDelete=null; renderFeed(items());};
+        acts.append(y,n);
+      } else {
+        if(editSupported && it.kind!=="bonus" && it.e.date >= earliestDate()){
+          const ed=document.createElement("button"); ed.className="link"; ed.textContent="Redaguoti";
+          ed.setAttribute("aria-label",`Redaguoti: ${li.querySelector(".t").textContent}, ${prettyDate(it.date)}`);
+          ed.onclick=()=>startEdit(it.e); acts.append(ed);
+        }
+        const d=document.createElement("button"); d.className="link"; d.textContent="Ištrinti";
+        d.setAttribute("aria-label",`Ištrinti: ${li.querySelector(".t").textContent}, ${prettyDate(it.date)}`);
+        d.onclick=()=>{pendingDelete=id; renderFeed(items());}; acts.append(d);
+      }
+    }
+    ul.append(li);
+  }
+  $("more").hidden = list.length <= feedLimit;
+}
+async function remove(id){
+  pendingDelete = null; busy = true;
+  entries = entries.filter(e=>e.id!==id); renderAll();
+  try{ await apiPost({action:"delete", id}); }
+  catch(_){ $("status").textContent = "Nepavyko ištrinti. Bandyk dar kartą."; }
+  finally{ busy = false; refresh(); }
+}
+
+function renderFeedFilter(){
+  const ff = $("feed-filter"), cur = ff.value, act = active();
+  const want = '<option value="">Visi</option>' + act.map(a=>`<option>${a}</option>`).join("");
+  if(ff.dataset.k !== act.join(",")){ ff.innerHTML = want; ff.dataset.k = act.join(","); ff.value = act.includes(cur) ? cur : ""; }
+}
+document.addEventListener("DOMContentLoaded",()=>{ $("bm-season").onclick=()=>setBoardMode("season"); $("bm-week").onclick=()=>setBoardMode("week"); });
+function maybePostRecap(){
+  if(!chatSupported || !ME || busy) return;
+  const now = new Date(), t = todayStr();
+  const ws = weekStart(t), prev = addDays(ws,-7);
+  if(t === ws && now.getHours() < 8) return;
+  if(prev < weekStart(START) || prev > END) return;
+  const key = "sl27b-recap-" + prev;
+  if(messages.some(m=>m.id === "recap-"+prev) || lsGet(key)) return;
+  const all = items();
+  if(!weekTotals(all, prev).length) return;
+  lsSet(key, "1");
+  const rec = recordsText(prev);
+  apiPost({action:"recap", week:prev, text:weeklyRecap(all, prev)})
+    .then(()=> rec ? apiPost({action:"recap", week:prev, kind:"records", text:rec}) : null)
+    .then(()=>refresh()).catch(()=>{});
+}
+
+/* ---------- Lygos rekordai (langas) ---------- */
+function renderRecordsDlg(){
+  const box = $("rec-body"); box.innerHTML = ""; const sp = sportEntries();
+  let any = false;
+  for(const s of SPORTS){
+    const best = sp.filter(e=>e.sport===s.id).sort((a,b)=>b.amount-a.amount || a.date.localeCompare(b.date))[0];
+    if(!best) continue; any = true;
+    const d = document.createElement("div"); d.className = "br rec";
+    d.innerHTML = '<i></i><span class="bt"><small></small><b class="who"></b></span><span class="bv"><b></b><small></small></span>';
+    d.querySelector("i").textContent = ICON[s.id]; d.querySelector(".bt small").textContent = s.name.split(" /")[0];
+    const n = d.querySelector(".who"); n.textContent = best.athlete; n.style.setProperty("--pc", col(best.athlete));
+    d.querySelector(".bv b").textContent = shortAmt(s.id, best.amount); d.querySelector(".bv small").textContent = prettyDate(best.date);
+    box.append(d);
+  }
+  if(!any){ const p = document.createElement("p"); p.className = "sub"; p.style.margin = "10px 0"; p.textContent = "Rekordų dar nėra – jie atsiras, kai bus užregistruotos pirmosios veiklos."; box.append(p); }
+}
+
+/* ---------- Sezono finalas (nuo balandžio 1 d.) ---------- */
+function longestStreak(name){
+  const days = [...activeDays(name)].sort(); let best = 0, cur = 0, prev = null;
+  for(const d of days){ cur = (prev && addDays(prev,1)===d) ? cur+1 : 1; best = Math.max(best,cur); prev = d; }
+  return best;
+}
+function renderFinale(all){
+  const sec = $("finale"), t = todayStr();
+  if(t <= END){ sec.hidden = true; sec.innerHTML = ""; return; }
+  const ACT = active(); if(!ACT.length || !all.length){ sec.hidden = true; return; }
+  sec.hidden = false; sec.innerHTML = "";
+  const r10 = n => Math.round(n*10)/10;
+  const tot = Object.fromEntries(ACT.map(a=>[a,0])); for(const it of all) if(tot[it.athlete]!==undefined) tot[it.athlete]+=it.pts;
+  const order = ACT.map(a=>({a, pts:r10(tot[a])})).sort((x,y)=>y.pts-x.pts || x.a.localeCompare(y.a,"lt"));
+  const shares = prizeShares(order), final = seasonClosed();
+  const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; };
+  // Čempionas
+  const w = order[0], hero = el("div","fin-hero");
+  hero.append(el("div","fin-eb", `${LEAGUE} · sausio 1 – kovo 31 d.`), el("div","fin-tro","🏆"), el("div","fin-lbl", "Sezono čempionas"));
+  const nm = el("div","fin-name", w.a); nm.style.color = col(w.a); hero.append(nm);
+  const sub = el("div","fin-sub"); sub.innerHTML = `<b>${fmt(w.pts)}</b> taškų` + (shares[0]>0 ? ` · prizas <b>${euro(shares[0])}</b>` : "") + (order[1] ? ` · +${fmt(r10(w.pts-order[1].pts))} prieš ${order[1].a}` : ""); hero.append(sub);
+  if(!final) hero.append(el("div","fin-pre", `Kovo 31 d. veiklas dar galima įrašyti iki ${prettyDate(addDays(END,FINAL_LATE))} – rezultatai gali keistis`));
+  sec.append(hero);
+  if(!renderFinale.done){ renderFinale.done = true;
+    const C = ["#F2C23D","#FF7440","#5AA2FF","#3CC48A","#C37BF0","#FF6FAE","#ffffff"];
+    const layer = el("div","cf-layer"); document.body.append(layer);
+    for(let i=0;i<70;i++){ const c = el("span","cf"); c.style.left = (Math.random()*100)+"%"; c.style.background = C[i%C.length];
+      c.style.animationDelay = (Math.random()*1.6)+"s"; c.style.animationDuration = (2.6+Math.random()*1.8)+"s"; if(i%3===0) c.style.borderRadius="50%"; layer.append(c); }
+    setTimeout(()=>layer.remove(), 6500);
+  }
+  // Pakyla
+  const pod = el("div","podium");
+  [[1,"p2"],[0,"p1"],[2,"p3"]].forEach(([k,c])=>{
+    const o = order[k], p = el("div","pod "+c); if(!o){ pod.append(p); return; }
+    const av = el("div","av", o.a.charAt(0)); av.style.background = col(o.a);
+    const blk = el("div","blk"); blk.style.background = col(o.a);
+    blk.append(el("b","",String(k+1))); if(shares[k]>0) blk.append(el("small","",euro(shares[k])));
+    p.append(av, el("div","pn",o.a), el("div","pp",fmt(o.pts)+" tšk."), blk); pod.append(p);
+  });
+  sec.append(pod);
+  const more = el("div","fin-more");
+  order.slice(3,5).forEach((o,k)=>{ if(shares[k+3]>0){ const s=el("span"); s.innerHTML = `${k+4}. <b>${o.a}</b> · ${euro(shares[k+3])}`; more.append(s); } });
+  if(more.childNodes.length) sec.append(more);
+  // Apdovanojimai
+  const sp = sportEntries();
+  const best = (fn, fmtv) => { const v = ACT.map(a=>[a,fn(a)]).sort((x,y)=>y[1]-x[1])[0]; return v && v[1]>0 ? [v[0], fmtv(v[1])] : null; };
+  const wins = weekWins(all);
+  const longest = sp.slice().sort((a,b)=>durOf(b)-durOf(a))[0];
+  const awards = [
+    ["🔥","Ilgiausia serija", best(longestStreak, v=>`${v} ${plural(v,"diena","dienos","dienų")} iš eilės`)],
+    ["📅","Daugiausiai aktyvių dienų", best(a=>activeDays(a).size, v=>`${v} iš 90`)],
+    ["🥇","Dažniausias savaitės lyderis", best(a=>wins[a]||0, v=>`${v} ${plural(v,"savaitė","savaitės","savaičių")}`)],
+    ["⏱️","Daugiausiai laiko", best(a=>sp.filter(e=>e.athlete===a).reduce((s,e)=>s+durOf(e),0), v=>`${fmt(Math.round(v/60))} val.`)],
+    ["🛣️","Daugiausiai kilometrų", best(a=>sp.filter(e=>e.athlete===a && SPORT[e.sport].unit==="km").reduce((s,e)=>s+e.amount,0), v=>`${fmt(Math.round(v))} km`)],
+    ["💪","Ilgiausia treniruotė", longest ? [longest.athlete, `${SPORT[longest.sport].name.split(" /")[0]} · ${durText(durOf(longest))}`] : null],
+    ["⭐","Bonusų karalius", best(a=>all.filter(i=>i.athlete===a && i.kind==="bonus").reduce((s,i)=>s+i.pts,0), v=>`+${fmt(v)} tšk.`)],
+    ["🧮","Daugiausiai veiklų", best(a=>sp.filter(e=>e.athlete===a).length, v=>`${v} ${plural(v,"veikla","veiklos","veiklų")}`)],
+  ].filter(x=>x[2]);
+  sec.append(el("div","fin-h","Sezono apdovanojimai"));
+  const aw = el("div","awards");
+  for(const [i,tt,[n,v]] of awards){ const c = el("div","aw"); const an = el("div","an",n); an.style.color = col(n); c.append(el("div","ai",i), el("div","at",tt), an, el("div","av2",v)); aw.append(c); }
+  sec.append(aw);
+  // Visi kartu
+  sec.append(el("div","fin-h","Visi kartu"));
+  const km = sp.filter(e=>SPORT[e.sport].unit==="km").reduce((s,e)=>s+e.amount,0), hrs = sp.reduce((s,e)=>s+durOf(e),0)/60;
+  const tb = el("div","tot");
+  [[fmt(sp.length),"veiklų"],[fmt(Math.round(hrs)),"valandų"],[fmt(Math.round(km)),"kilometrų"],[fmt(Math.round(all.reduce((s,i)=>s+i.pts,0))),"taškų"]].forEach(([v,l])=>{ const d=el("div"); d.append(el("b","",v), el("span","",l)); tb.append(d); });
+  sec.append(tb);
+}
+function renderAll(){
+  renderFeedFilter();
+  const all = items();
+  renderClock(); syncDefaultDate(); renderFinale(all); renderBoard(all); renderWeek(all); renderBonusCard(all); renderCalendar(all); renderChart(all); renderFeed(all); renderChat(); updateChatDot();
+  if($("stats-dlg").open && statsFor) renderStats(statsFor);
+}
+
+/* ---------- Pokalbiai ---------- */
+function chatTime(iso){
+  const d = new Date(iso); if(isNaN(d)) return "";
+  const hm = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  const ds = ymd(d), t = todayStr();
+  if(ds===t) return "šiandien "+hm;
+  if(ds===addDays(t,-1)) return "vakar "+hm;
+  return prettyDate(ds)+" "+hm;
+}
+function renderChat(){
+  const ul = $("msgs");
+  const act = new Set(active());
+  const sortedAll = messages.filter(m=>act.has(m.athlete) || m.athlete===BOT).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
+  const list = sortedAll.slice(-chatLimit);
+  const canMore = sortedAll.length > chatLimit || (olderSupported && chatMoreServer);
+  const key = chatLimit+"/"+canMore+"/"+loadingOlder+"#"+[...act].join("+")+"#"+list.map(m=>m.id+(m.image?"i":"")+":"+(m.likes||[]).join("+")).join(",")+"|"+ME+"|"+pendingChatDelete+"|"+chatSupported;
+  if(key===lastChatKey) return;
+  const atBottom = ul.scrollHeight - ul.scrollTop - ul.clientHeight < 40 || !lastChatKey;
+  lastChatKey = key; ul.innerHTML = "";
+  if(canMore && chatSupported){
+    const li = document.createElement("li"); li.className = "emptychat";
+    const mb = document.createElement("button"); mb.type = "button"; mb.className = "link"; mb.id = "chat-older";
+    mb.textContent = loadingOlder ? "Įkeliama…" : "Rodyti senesnes žinutes"; mb.disabled = loadingOlder;
+    mb.onclick = ()=>loadOlder();
+    li.append(mb); ul.append(li);
+  }
+  if(!chatSupported){
+    const li=document.createElement("li"); li.className="emptychat"; li.textContent="Pokalbiai įsijungs, kai bus atnaujintas Google skriptas."; ul.append(li);
+  } else if(!list.length){
+    const li=document.createElement("li"); li.className="emptychat"; li.textContent="Dar nėra žinučių. Parašyk pirmas!"; ul.append(li);
+  }
+  for(const m of list){
+    const li = document.createElement("li"); li.dataset.id = m.id;
+    li.innerHTML = '<span class="av"></span><div class="bubble"><div class="hd"><span class="nm"></span><span class="tm"></span><span class="rm"></span></div><div class="tx"></div><div class="likes"></div></div>';
+    if(m.replyTo){
+      const par = messages.find(x=>x.id===m.replyTo);
+      const q = document.createElement("button"); q.type = "button"; q.className = "quote";
+      if(par){ q.innerHTML = "↩ <b></b>: <span></span>"; q.querySelector("b").textContent = par.athlete; q.querySelector("span").textContent = snippet(par); q.onclick = ()=>jumpTo(par.id); }
+      else if(olderSupported && chatMoreServer){ q.textContent = "↩ Atsakymas į senesnę žinutę"; q.onclick = ()=>loadOlder(m.replyTo); }
+      else { q.textContent = "↩ Ištrinta žinutė"; q.disabled = true; }
+      li.querySelector(".bubble").insertBefore(q, li.querySelector(".tx"));
+    }
+    const ci = ATHLETES.indexOf(m.athlete);
+    const bot = m.athlete===BOT; if(bot) li.classList.add("bot");
+    li.querySelector(".av").style.background = bot ? "" : col(m.athlete);
+    li.querySelector(".av").textContent = bot ? "🏆" : m.athlete.charAt(0);
+    li.querySelector(".nm").textContent = m.athlete;
+    li.querySelector(".tm").textContent = chatTime(m.createdAt);
+    if(bot) renderBotText(li.querySelector(".tx"), m.text); else li.querySelector(".tx").textContent = m.text;
+    if(!m.text) li.querySelector(".tx").remove();
+    if(m.image){
+      const ib = document.createElement("button"); ib.type="button"; ib.className="imgbtn"; ib.textContent="📷 Rodyti nuotrauką";
+      ib.onclick = ()=>openImage(m, ib);
+      li.querySelector(".bubble").insertBefore(ib, li.querySelector(".likes"));
+    }
+    const lk = li.querySelector(".likes"), likers = m.likes||[], mine = likers.includes(ME);
+    const lb = document.createElement("button"); lb.type="button"; lb.className = "like"+(mine?" on":"");
+    lb.setAttribute("aria-pressed", mine?"true":"false");
+    lb.setAttribute("aria-label", mine ? "Atšaukti patiktuką" : "Patinka");
+    lb.innerHTML = '<span class="h"></span><span class="c"></span>';
+    lb.querySelector(".h").textContent = mine ? "♥" : "♡";
+    lb.querySelector(".c").textContent = likers.length ? String(likers.length) : "Patinka";
+    lb.onclick = ()=>toggleLike(m.id);
+    lk.append(lb);
+    if(replySupported){
+      const rb = document.createElement("button"); rb.type="button"; rb.className="like"; rb.textContent="↩ Atsakyti";
+      rb.setAttribute("aria-label", `Atsakyti ${m.athlete} žinutei`); rb.onclick = ()=>startReply(m); lk.append(rb);
+    }
+    const rm = li.querySelector(".rm");
+    if(m.athlete!==ME){ /* svetimų žinučių trinti negalima */ }
+    else if(pendingChatDelete===m.id){
+      const y=document.createElement("button"); y.className="link danger"; y.textContent="Taip, ištrinti"; y.onclick=()=>removeChat(m.id);
+      const n=document.createElement("button"); n.className="link"; n.textContent="Palikti"; n.style.marginLeft="8px"; n.onclick=()=>{pendingChatDelete=null; renderChat();};
+      rm.append(y,n);
+    } else {
+      const d=document.createElement("button"); d.className="link"; d.textContent="Ištrinti"; d.setAttribute("aria-label",`Ištrinti ${m.athlete} žinutę`);
+      d.onclick=()=>{pendingChatDelete=m.id; renderChat();}; rm.append(d);
+    }
+    ul.append(li);
+  }
+  if(atBottom) ul.scrollTop = ul.scrollHeight;
+}
+/* Lygos žinutė: 1 eilutė – antraštė, kitos – eilutės su ikona kairėje, paskutinė – palinkėjimas */
+function botCard(el, text){
+  el.textContent = ""; const li = el.closest("li"); if(li) li.classList.add("bcard");
+  const lines = String(text).split("\n").map(x=>x.trim()).filter(Boolean);
+  const [ht, hd] = lines[0].replace(/^(📊|🏆)\s*/u,"").split(" · ");
+  const h = document.createElement("div"); h.className = "bh"; h.textContent = ht; el.append(h);
+  if(hd){ const d = document.createElement("div"); d.className = "bd"; d.textContent = hd; el.append(d); }
+  return lines.slice(1);
+}
+function renderRecords(el, text){
+  for(const ln of botCard(el, text)){
+    const [ic, sport, who, val, was] = ln.split("|");
+    const d = document.createElement("div"); d.className = "br rec";
+    d.innerHTML = '<i></i><span class="bt"><small></small><b class="who"></b><em></em></span><span class="bv"><b></b></span>';
+    d.querySelector("i").textContent = ic; d.querySelector(".bt small").textContent = sport;
+    const n = d.querySelector(".who"); n.textContent = who; if(ATHLETES.includes(who)) n.style.setProperty("--pc", col(who));
+    d.querySelector(".bv b").textContent = val; d.querySelector(".bt em").textContent = was || "";
+    el.append(d);
+  }
+}
+/* Sveikinimo žinutė (prasideda 👋): kompaktiška, švaresnė kortelė be skyriklių */
+function renderWelcome(el, text){
+  el.textContent = ""; const li = el.closest("li"); if(li) li.classList.add("bcard","wcard");
+  const lines = String(text).split("\n").map(x=>x.trim()).filter(Boolean);
+  const [ht, hd] = lines[0].replace(/^👋\s*/u,"").split(" · ");
+  const h = document.createElement("div"); h.className = "wc-h"; h.textContent = "👋 " + ht; el.append(h);
+  if(hd){ const d = document.createElement("div"); d.className = "wc-d"; d.textContent = hd; el.append(d); }
+  lines.slice(1).forEach((ln,k,arr)=>{
+    const d = document.createElement("div"), m = ln.match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u);
+    if(!m || (k===arr.length-1 && !ln.includes(":"))){ d.className = "wc-f"; d.textContent = ln; el.append(d); return; }
+    d.className = "wc-l"; d.innerHTML = '<i></i><span><b></b></span>';
+    d.querySelector("i").textContent = m[1];
+    const body = m[2], c = body.indexOf(":");
+    if(c > 0 && c < 30){ d.querySelector("b").textContent = body.slice(0,c) + ":"; d.querySelector("span").append(" " + body.slice(c+1).trim()); }
+    else { d.querySelector("b").remove(); d.querySelector("span").textContent = body; }
+    el.append(d);
+  });
+}
+function renderBotText(el, text){
+  if(String(text).startsWith("🏆")) return renderRecords(el, text);
+  if(String(text).startsWith("👋")) return renderWelcome(el, text);
+  const rows = botCard(el, text);
+  rows.forEach((ln,k)=>{
+    const d = document.createElement("div");
+    const m = ln.match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u);
+    if(!m || (k===rows.length-1 && !ln.includes(":"))){ d.className = "bf"; d.textContent = ln; el.append(d); return; }
+    const body = m[2], c = body.indexOf(":");
+    d.className = "br"; d.innerHTML = '<i></i><span class="bt"><small></small><span></span></span>';
+    d.querySelector("i").textContent = m[1];
+    if(c > 0 && c < 30){ d.querySelector("small").textContent = body.slice(0,c); d.querySelector(".bt span").textContent = body.slice(c+1).trim(); }
+    else { d.querySelector("small").remove(); d.querySelector(".bt span").textContent = body; }
+    el.append(d);
+  });
+}
+/* Įkelia senesnes žinutes. findId – jei nurodyta, kraunama tol, kol randama ta žinutė (atsakymo citatai). */
+async function loadOlder(findId){
+  if(loadingOlder) return;
+  const ul = $("msgs"), h0 = ul.scrollHeight, top0 = ul.scrollTop;
+  const shownAll = ()=>messages.filter(m=>active().includes(m.athlete)).length;
+  loadingOlder = true; lastChatKey = ""; renderChat();
+  try{
+    for(let guard=0; guard<50; guard++){
+      if(shownAll() > chatLimit){ chatLimit += 100; }
+      else if(olderSupported && chatMoreServer){
+        const oldest = messages.slice().sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)))[0];
+        if(!oldest) break;
+        const r = await fetch(API_URL + "?chatBefore=" + encodeURIComponent(oldest.id) + "&t=" + Date.now());
+        const j = await r.json(); if(!j.ok) throw new Error("older");
+        const have = new Set(messages.map(m=>m.id));
+        const add = (j.messages||[]).filter(m=>m && m.id && !have.has(m.id) && (ATHLETES.includes(m.athlete) || m.athlete===BOT) && (m.text || m.image) && isDue(m))
+          .map(m=>({...m, likes:(Array.isArray(m.likes)?m.likes:[]).filter(n=>ATHLETES.includes(n))}));
+        olderMsgs = [...add, ...olderMsgs]; messages = [...add, ...messages];
+        chatMoreServer = !!j.more; chatLimit += 100;
+      } else break;
+      if(!findId || messages.some(m=>m.id===findId)) break;
+    }
+  }catch(_){ const m=$("c-msg"); m.textContent="Nepavyko įkelti senesnių žinučių. Bandyk dar kartą."; m.className="msg err"; }
+  loadingOlder = false; lastChatKey = ""; renderChat();
+  if(findId && messages.some(m=>m.id===findId)) jumpTo(findId);
+  else ul.scrollTop = ul.scrollHeight - h0 + top0;   // vaizdas lieka toje pačioje vietoje
+}
+let pendingImage = null, imagesSupported = false, actImagesSupported = false, pendingActImage = null;
+let statusHold = 0, editSupported = false, replySupported = false, editing = null, editRemoveImage = false, replyingTo = null;
+const IMG_CACHE = {};
+function clearPending(){ pendingImage = null; $("c-pending").hidden = true; $("c-file").value = ""; }
+/* Nuotrauka sumažinama telefone (iki 1280 px, JPEG), kad greitai keliautų ir tilptų lentelėje */
+function compressImage(file, maxPx, limit){
+  return new Promise((res, rej)=>{
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = ()=>{
+      let max = maxPx || 1280, q = 0.72, out = "";
+      for(let tries=0; tries<5; tries++){
+        const k = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight));
+        const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth*k); c.height = Math.round(im.naturalHeight*k);
+        const g = c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        out = c.toDataURL("image/jpeg", q);
+        if(out.length <= (limit || 600000)) break;
+        max = Math.round(max*0.8); q = Math.max(0.5, q-0.06);
+      }
+      URL.revokeObjectURL(url); res(out);
+    };
+    im.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error("decode")); };
+    im.src = url;
+  });
+}
+async function openImage(m, btn, cap){
+  const dlg = $("img-dlg"), img = $("img-full");
+  $("img-cap").textContent = cap || `${m.athlete} · ${chatTime(m.createdAt)}`;
+  let data = IMG_CACHE[m.image];
+  if(!data){
+    const old = btn.textContent; btn.disabled = true; btn.textContent = "Įkeliama…";
+    try{
+      const r = await fetch(API_URL + "?img=" + encodeURIComponent(m.image) + "&t=" + Date.now());
+      const j = await r.json(); if(!j.ok || !j.data) throw new Error("img");
+      data = IMG_CACHE[m.image] = j.data;
+    }catch(_){ btn.textContent = "Nepavyko įkelti – bandyk dar kartą"; btn.disabled = false; return; }
+    btn.disabled = false; btn.textContent = old;
+  }
+  img.src = data;
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+}
+function clearActImage(){ pendingActImage = null; $("f-pending").hidden = true; $("f-attach-l").hidden = false; $("f-file").value = ""; $("f-thumb").hidden = false; $("f-pending-t").textContent = "Nuotrauka paruošta"; }
+function submitLabel(){ return editing ? "Išsaugoti pakeitimus" : "Pridėti taškus"; }
+/* Redagavimas: ta pati forma užpildoma esamos veiklos duomenimis */
+function startEdit(e){
+  if(!e || e.athlete!==ME) return;
+  editing = e; editRemoveImage = false; clearActImage();
+  showTab("log");
+  $("h-log").textContent = "Redaguoti veiklą";
+  $("f-edit").hidden = false;
+  $("f-edit-t").innerHTML = "Redaguojama: <b></b>";
+  $("f-edit-t").querySelector("b").textContent = `${SPORT[e.sport].name}, ${prettyDate(e.date)}`;
+  $("f-sport").value = e.sport;
+  const isKm = SPORT[e.sport].unit==="km";
+  $("f-amount").value = isKm ? String(e.amount) : ""; $("f-min").value = "";
+  setDur(isKm ? (e.minutes || 0) : e.amount);
+  $("f-date").value = e.date;
+  $("f-note").value = e.note || "";
+  if(e.image){
+    $("f-pending").hidden = false; $("f-attach-l").hidden = true;
+    const t = IMG_CACHE[e.image]; $("f-thumb").hidden = !t; if(t) $("f-thumb").src = t;
+    $("f-pending-t").textContent = "📷 Pridėta nuotrauka";
+  }
+  confirmSig = null; $("f-submit").textContent = submitLabel(); say(""); updatePreview();
+  (isKm ? $("f-amount") : $("f-h")).focus({preventScroll:true});
+}
+function exitEdit(){
+  editing = null; editRemoveImage = false; clearActImage();
+  $("h-log").textContent = "Registruoti veiklą"; $("f-edit").hidden = true;
+  $("f-amount").value=""; $("f-min").value=""; $("f-h").value=""; $("f-m").value=""; $("f-note").value=""; $("f-date").value = dateDefault = lastLogDay();
+  confirmSig = null; $("f-submit").textContent = submitLabel(); say(""); updatePreview(); $("f-warn").hidden = true;
+}
+function setupActPhoto(){
+  $("f-file").addEventListener("change", async ()=>{
+    const f = $("f-file").files[0]; if(!f) return;
+    if(!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) return say("Galima pridėti tik nuotraukas.","err");
+    say("Ruošiama nuotrauka…");
+    try{
+      // Veiklos nuotraukos mažesnės (iki 1024 px, ~100 KB), kad lentelė neišsipūstų
+      pendingActImage = await compressImage(f, 1024, 160000);
+      $("f-thumb").src = pendingActImage; $("f-thumb").hidden = false; $("f-pending-t").textContent = "Nuotrauka paruošta";
+      $("f-pending").hidden = false; $("f-attach-l").hidden = true; say("");
+    }catch(_){ clearActImage(); say("Šios nuotraukos nepavyko atidaryti. Pabandyk kitą (JPG arba PNG).","err"); }
+  });
+  $("f-unattach").onclick = ()=>{ if(editing && editing.image) editRemoveImage = true; clearActImage(); };
+  $("f-edit-x").onclick = ()=>{ exitEdit(); showTab("feed"); };
+}
+function snippet(m){ const raw = String(m.text||""); const t = (raw.startsWith("🏆") ? raw.split("\n")[0] : raw).replace(/\s+/g," ").trim(); return t ? (t.length>70 ? t.slice(0,70)+"…" : t) : "📷 Nuotrauka"; }
+function jumpTo(id){
+  const li = $("msgs").querySelector(`li[data-id="${CSS.escape(id)}"]`); if(!li) return;
+  li.scrollIntoView({block:"center", behavior:"smooth"});
+  li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+}
+function startReply(m){
+  replyingTo = m; $("c-reply").hidden = false;
+  $("c-reply-t").innerHTML = "↩ Atsakymas – <b></b>: "; $("c-reply-t").querySelector("b").textContent = m.athlete;
+  $("c-reply-t").append(snippet(m));
+  $("c-text").focus();
+}
+function clearReply(){ replyingTo = null; $("c-reply").hidden = true; }
+function setupChat(){
+  $("c-reply-x").addEventListener("click", clearReply);
+  const ta = $("c-text");
+  $("c-file").addEventListener("change", async ()=>{
+    const f = $("c-file").files[0]; if(!f) return;
+    const m = $("c-msg");
+    if(!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)){ m.textContent="Galima pridėti tik nuotraukas."; m.className="msg err"; return; }
+    m.textContent = "Ruošiama nuotrauka…"; m.className = "msg";
+    try{ pendingImage = await compressImage(f); $("c-thumb").src = pendingImage; $("c-pending").hidden = false; m.textContent = ""; }
+    catch(_){ clearPending(); m.textContent = "Šios nuotraukos nepavyko atidaryti. Pabandyk kitą (JPG arba PNG)."; m.className="msg err"; }
+  });
+  $("c-unattach").addEventListener("click", clearPending);
+  const vd = $("img-dlg"), closeV = ()=>{ vd.close ? vd.close() : vd.removeAttribute("open"); $("img-full").removeAttribute("src"); };
+  $("img-close").addEventListener("click", closeV);
+  vd.addEventListener("click", ev=>{ if(ev.target!==$("img-full")) closeV(); });
+  const grow = ()=>{ ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight,140)+"px"; };
+  ta.addEventListener("input",grow);
+  ta.addEventListener("keydown",ev=>{ if(ev.key==="Enter" && !ev.shiftKey && !ev.isComposing && matchMedia("(pointer:fine)").matches){ ev.preventDefault(); $("chatform").requestSubmit(); } });
+  $("chatform").addEventListener("submit", async ev=>{
+    ev.preventDefault();
+    const m = $("c-msg"), say3=(t,k)=>{ m.textContent=t; m.className="msg "+(k||""); };
+    const athlete = ME, text = ta.value.trim();
+    if(!athlete) return say3("Pirmiausia prisijunk – pasirink savo vardą.","err");
+    if(!text && !pendingImage) return;
+    if(pendingImage && !imagesSupported) return say3("Nuotraukos įsijungs, kai bus atnaujintas Google skriptas.","err");
+    if(!chatSupported) return say3("Pokalbiai dar neįjungti: reikia atnaujinti Google skriptą.","err");
+    $("c-send").disabled = true; busy = true; say3("");
+    try{
+      if(pendingImage) say3("Siunčiama nuotrauka…");
+      const img = pendingImage;
+      const body = img ? {action:"chat", athlete, text, image:img} : {action:"chat", athlete, text};
+      const rt = replyingTo && replySupported ? replyingTo.id : "";
+      if(rt) body.replyTo = rt;
+      const r = await apiPost(body);
+      if(img && r.image) IMG_CACHE[r.image] = img;
+      messages.push({id:r.id||("tmp"+Date.now()), athlete, text, image:r.image||"", replyTo:rt, likes:[], createdAt:new Date().toISOString()});
+      say3(""); clearPending(); clearReply();
+      ta.value=""; grow(); lastChatKey=""; renderChat(); $("msgs").scrollTop = $("msgs").scrollHeight; markChatSeen();
+    }catch(_){ say3("Nepavyko išsiųsti. Bandyk dar kartą.","err"); }
+    finally{ $("c-send").disabled = false; busy = false; refresh(); }
+  });
+}
+async function react(id, em){
+  if(!ME) return;
+  const e = entries.find(x=>x.id===id); if(!e) return;
+  const prev = (e.reactions||{})[ME] || "";
+  const next = prev===em ? "" : em;
+  e.reactions = {...(e.reactions||{})}; if(next) e.reactions[ME]=next; else delete e.reactions[ME];
+  busy = true; renderFeed(items());
+  try{ await apiPost({action:"react", id, athlete:ME, emoji:next}); }
+  catch(_){ e.reactions = {...e.reactions}; if(prev) e.reactions[ME]=prev; else delete e.reactions[ME]; renderFeed(items()); $("status").textContent="Nepavyko sureaguoti. Bandyk dar kartą."; }
+  finally{ busy = false; refresh(); }
+}
+async function toggleLike(id){
+  if(!ME) return;
+  if(!likesSupported){ const m=$("c-msg"); m.textContent="Patiktukai įsijungs, kai bus atnaujintas Google skriptas."; m.className="msg err"; return; }
+  const msg = messages.find(x=>x.id===id); if(!msg) return;
+  const had = msg.likes.includes(ME);
+  msg.likes = had ? msg.likes.filter(n=>n!==ME) : [...msg.likes, ME];
+  busy = true; renderChat();
+  try{ await apiPost({action:"like", id, athlete:ME, on:!had}); }
+  catch(_){ msg.likes = had ? [...msg.likes, ME] : msg.likes.filter(n=>n!==ME); renderChat(); const m=$("c-msg"); m.textContent="Nepavyko pažymėti. Bandyk dar kartą."; m.className="msg err"; }
+  finally{ busy = false; refresh(); }
+}
+async function removeChat(id){
+  pendingChatDelete = null; busy = true;
+  messages = messages.filter(m=>m.id!==id); olderMsgs = olderMsgs.filter(m=>m.id!==id); renderChat();
+  try{ await apiPost({action:"deleteChat", id}); }
+  catch(_){ $("c-msg").textContent = "Nepavyko ištrinti. Bandyk dar kartą."; $("c-msg").className="msg err"; }
+  finally{ busy = false; refresh(); }
+}
+
+/* ---------- Prisijungimas (be slaptažodžio): vardas → spalva ---------- */
+const ME_KEY = "sl27b-user-v5";   // naujas raktas: visi turi prisijungti iš naujo (vardas + spalva)
+const ADMIN = "Tomas";            // tik šis žaidėjas gali keisti vardą šiame įrenginyje
+let pickName = null;
+const nameLocked = () => !!ME && ME !== ADMIN;
+function showLogin(){ pickName = nameLocked() ? ME : null; $("login").hidden = false; document.body.style.overflow="hidden"; renderLoginStep(); }
+function closeLogin(){ pickName = null; $("login").hidden = true; document.body.style.overflow=""; }
+const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /android/i.test(navigator.userAgent);
+let installPrompt = null, installedNow = false;
+window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); installPrompt = e; if(!$("login").hidden) renderLoginStep(); });
+window.addEventListener("appinstalled", ()=>{ installPrompt = null; installedNow = true; if(!$("login").hidden) renderLoginStep(); });
+const IS_STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let skipInstall = false;
+function renderLoginStep(){
+  const gate = (IS_IOS || IS_ANDROID) && !IS_STANDALONE && !ME && !skipInstall;
+  $("step-install").hidden = !gate;
+  if(gate){
+    $("inst-ios").hidden = !IS_IOS; $("inst-android").hidden = IS_IOS;
+    if(!IS_IOS){
+      $("inst-done").hidden = !installedNow;
+      $("inst-go").hidden = installedNow || !installPrompt;
+      $("inst-manual").hidden = installedNow || !!installPrompt;
+    }
+  }
+  $("step-name").hidden = gate || !!pickName; $("step-color").hidden = gate || !pickName;
+  if(gate) return;
+  if(!pickName){
+    const grid = $("login-grid"); grid.innerHTML = "";
+    ATHLETES.forEach(a=>{
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = '<span class="dot"></span><span></span>';
+      b.firstChild.style.background = PLAYER_COLORS[a] ? col(a) : "transparent";
+      if(!PLAYER_COLORS[a]) b.firstChild.style.boxShadow = "inset 0 0 0 2px currentColor";
+      b.lastChild.textContent = a;
+      const claimed = !!PLAYER_COLORS[a] && a !== ME;
+      b.addEventListener("click",()=>{
+        if(claimed){
+          if(!confirm(`${a} jau prisijungęs (kitame telefone ar naršyklėje). Ar tai tu?`)) return;
+          closeLogin(); login(a); refresh(); return;   // spalva jau pasirinkta – antrą kartą rinktis nereikia
+        }
+        pickName = a; $("login-msg").textContent = ""; renderLoginStep(); });
+      grid.append(b);
+    });
+    return;
+  }
+  $("color-h").textContent = nameLocked() ? `${pickName}, keisk spalvą` : `${pickName}, pasirink spalvą`;
+  $("color-back").textContent = nameLocked() ? "← Uždaryti" : "← Atgal";
+  const wrap = $("swatches"); wrap.innerHTML = "";
+  const owner = {}; Object.entries(PLAYER_COLORS).forEach(([n,v])=>owner[Number(v.slice(1))] = n);
+  PALETTE_NAMES.forEach((nm,k)=>{
+    const by = owner[k], mine = by===pickName, taken = by && !mine;
+    const b = document.createElement("button"); b.type = "button"; b.className = "sw"+(mine?" mine":"");
+    b.disabled = !!taken;
+    b.innerHTML = '<span class="chip"></span><span class="nm"><b></b><small></small></span>';
+    b.querySelector(".chip").style.background = `var(--p${k})`;
+    b.querySelector("b").textContent = nm;
+    b.querySelector("small").textContent = taken ? `Užimta: ${by}` : mine ? "Tavo dabartinė" : "Laisva";
+    b.addEventListener("click",()=>chooseColor(pickName, "p"+k));
+    wrap.append(b);
+  });
+}
+async function chooseColor(name, c){
+  const msg = $("login-msg"); msg.textContent = "";
+  const prev = PLAYER_COLORS[name];
+  PLAYER_COLORS = {...PLAYER_COLORS, [name]: c};
+  if(colorsSupported){
+    document.querySelectorAll(".sw").forEach(b=>b.disabled = true);
+    busy = true;
+    try{ await apiPost({action:"color", athlete:name, color:c}); }
+    catch(e){
+      PLAYER_COLORS = {...PLAYER_COLORS}; if(prev) PLAYER_COLORS[name]=prev; else delete PLAYER_COLORS[name];
+      busy = false;
+      msg.textContent = String(e.message)==="taken" ? "Šią spalvą ką tik pasirinko kitas žaidėjas. Pasirink kitą." : "Nepavyko išsaugoti spalvos. Bandyk dar kartą.";
+      await refresh(); renderLoginStep(); return;
+    }
+    busy = false;
+  }
+  login(name);
+  refresh();
+}
+function setupLogin(){
+  $("logout").addEventListener("click", showLogin);
+  $("inst-go").addEventListener("click", async ()=>{
+    if(!installPrompt) return;
+    const p = installPrompt; installPrompt = null; p.prompt();
+    try{ const r = await p.userChoice; if(r && r.outcome==="accepted") installedNow = true; }catch(_){}
+    renderLoginStep();
+  });
+  $("skip-install").addEventListener("click",()=>{ skipInstall = true; renderLoginStep(); });
+  $("color-back").addEventListener("click",()=>{ if(nameLocked()) closeLogin(); else { pickName = null; renderLoginStep(); } });
+  const saved = lsGet(ME_KEY);
+  if(saved && ATHLETES.includes(saved)) login(saved, true);
+  else showLogin();
+}
+function login(name, silent){
+  ME = name; lsSet(ME_KEY, name);
+  $("login").hidden = true; document.body.style.overflow="";
+  $("whoami").hidden = false;
+  $("me-name").textContent = name;
+  $("logout").title = name === ADMIN ? "Keisti vardą ar spalvą" : "Keisti spalvą";
+  $("me-dot").style.background = dataReady ? col(name) : "transparent";
+  document.querySelectorAll(".posting-as b").forEach(b=>b.textContent = name);
+  pendingDelete = null; pendingChatDelete = null; lastChatKey = "";
+  if(!silent) renderAll();
+}
+
+/* ---------- Serijos (🔥 dienos iš eilės) ---------- */
+function activeDays(name){ return new Set(sportEntries().filter(e=>e.athlete===name).map(e=>e.date)); }
+function streakOf(name){
+  const days = activeDays(name), t = todayStr();
+  let cur = 0, d = days.has(t) ? t : addDays(t,-1);
+  while(days.has(d)){ cur++; d = addDays(d,-1); }
+  return {current:cur, days:days.size};
+}
+
+/* ---------- Savaitės lyderis (pirmadienis–sekmadienis) ---------- */
+function weekStart(ds){ const d = new Date(ds+"T12:00:00Z"); const k = (d.getUTCDay()+6)%7; return addDays(ds,-k); }
+function weekTotals(all, ws){
+  const we = addDays(ws,6), tot = {};
+  for(const it of all){ if(it.date>=ws && it.date<=we) tot[it.athlete] = (tot[it.athlete]||0) + it.pts; }
+  return Object.entries(tot).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0],"lt"));
+}
+/* Pirmadienio savaitės apžvalga (serveryje bus siunčiama automatiškai pirmadienį 8:00) */
+/* Lygos rekordai: per savaitę pagerinti geriausi rezultatai kiekvienoje sporto šakoje (km arba min.).
+   Skaičiuojama tik nuo RECORD_FROM (2 savaitės nuo sezono pradžios); ankstesnės veiklos – tik atskaitos taškas. */
+const RECORD_FROM = addDays(START, 14);
+function weekRecords(ws, we){
+  const from = ws > RECORD_FROM ? ws : RECORD_FROM; if(from > we) return [];
+  const sp = sportEntries(), out = [];
+  for(const s of SPORTS){
+    const mine = sp.filter(e=>e.sport===s.id);
+    const base = mine.filter(e=>e.date < from).sort((a,b)=>b.amount-a.amount)[0];
+    const best = mine.filter(e=>e.date >= from && e.date <= we).sort((a,b)=>b.amount-a.amount)[0];
+    if(!base || !best || best.amount <= base.amount) continue;
+    const name = s.name.split(" /")[0];
+    out.push([best.amount/base.amount, [ICON[s.id], name, best.athlete, shortAmt(s.id,best.amount), `buvo ${shortAmt(s.id,base.amount)} · ${base.athlete}`].join("|")]);
+  }
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[1]);
+}
+function recordsText(ws){
+  const r = weekRecords(ws, addDays(ws,6)); if(!r.length) return "";
+  return [`🏆 ${r.length>1 ? "Nauji lygos rekordai" : "Naujas lygos rekordas"} · ${shortRange(ws)}`, ...r].join("\n");
+}
+function weeklyRecap(all, ws){
+  const we = addDays(ws,6), ACT = ATHLETES;
+  const w = weekTotals(all, ws);
+  const seasonRank = upTo => { const t={}; for(const a of ACT) t[a]=0; for(const it of all) if(it.date<=upTo && t[it.athlete]!==undefined) t[it.athlete]+=it.pts;
+    return ACT.map(a=>[a,Math.round(t[a]*10)/10]).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],"lt")); };
+  const before = seasonRank(addDays(ws,-1)), after = seasonRank(we);
+  const pos = (arr,a)=>arr.findIndex(x=>x[0]===a)+1;
+  const wkE = sportEntries().filter(e=>e.date>=ws && e.date<=we);
+  const L = [];
+  L.push(`📊 Savaitės apžvalga · ${shortRange(ws)}`);
+  L.push("");
+  if(w.length){ L.push(`🥇 Nugalėtojas: ${w[0][0]} – ${fmt(Math.round(w[0][1]*10)/10)} tšk.`);
+    if(w[1]) L.push(`🥈 ${w[2]?"2–3 vieta":"2 vieta"}: ${w[1][0]} ${fmt(Math.round(w[1][1]*10)/10)}${w[2]?" · "+w[2][0]+" "+fmt(Math.round(w[2][1]*10)/10):""}`); }
+  if(before.some(x=>x[1]>0)){
+    const mv = ACT.filter(a=>after.find(x=>x[0]===a)[1]>0).map(a=>[a,pos(before,a)-pos(after,a)]).sort((x,y)=>y[1]-x[1])[0];
+    if(mv && mv[1]>0) L.push(`🚀 Pakilo daugiausiai: ${mv[0]} (${pos(before,mv[0])} → ${pos(after,mv[0])} vieta)`);
+  }
+  const lg = wkE.slice().sort((a,b)=>durOf(b)-durOf(a))[0];
+  if(lg) L.push(`⏱️ Ilgiausia: ${lg.athlete} – ${SPORT[lg.sport].name.split(" /")[0].toLowerCase()} ${durText(durOf(lg))}`);
+  const days = ACT.map(a=>[a,new Set(wkE.filter(e=>e.athlete===a).map(e=>e.date)).size]).sort((x,y)=>y[1]-x[1]);
+  const top = days.filter(d=>d[1]===days[0][1] && d[1]>0).map(d=>d[0]);
+  const km = wkE.filter(e=>SPORT[e.sport].unit==="km").reduce((s,e)=>s+e.amount,0), h = wkE.reduce((s,e)=>s+durOf(e),0)/60;
+  L.push(`💪 Visi kartu: ${wkE.length} ${plural(wkE.length,"veikla","veiklos","veiklų")} · ${fmt(Math.round(h))} val. · ${fmt(Math.round(km))} km`);
+  L.push(`🏁 Sezono top 3: ${after.slice(0,3).map(x=>`${x[0]} ${fmt(x[1])}`).join(" · ")}`);
+  const nb = activeBonuses().filter(b=>b.date>we).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(nb) L.push(`⭐ Kitas bonusas: ${bDateText(nb)} – ${nb.title}`);
+  L.push("Gero savaitės starto! 💪");
+  return L.join("\n");
+}
+function weekWins(all){
+  const wins = {}, cur = weekStart(todayStr());
+  for(let ws = weekStart(START); ws < cur; ws = addDays(ws,7)){
+    const w = weekTotals(all, ws); if(w.length) wins[w[0][0]] = (wins[w[0][0]]||0) + 1;
+  }
+  return wins;
+}
+function shortRange(ws){ let we = addDays(ws,6); if(we > END) we = END; if(ws < START) ws = START; const [,m1,d1] = ws.split("-").map(Number), [,m2,d2] = we.split("-").map(Number); return m1===m2 ? `${MONTHS[m1-1]} ${d1}–${d2} d.` : `${MONTHS[m1-1]} ${d1} d. – ${MONTHS[m2-1]} ${d2} d.`; }
+function renderWeek(all){
+  const ws = weekStart(seasonRefDay()), box = $("week"); box.innerHTML = "";
+  $("week-range").textContent = shortRange(ws);
+  const w = weekTotals(all, ws);
+  if(!w.length){
+    const p = document.createElement("p"); p.className = "hint"; p.style.margin = "0";
+    p.textContent = "Šią savaitę taškų dar niekas nesurinko. Pirmas užregistravęs veiklą taps lyderiu.";
+    box.append(p);
+  } else {
+    const [name, pts] = w[0];
+    const ch = document.createElement("div"); ch.className = "champ";
+    ch.innerHTML = '<div><div class="cn"></div><div class="cp"></div></div>';
+    ch.querySelector(".cn").textContent = name; ch.querySelector(".cn").style.color = col(name);
+    const lead = w[1] ? pts - w[1][1] : 0;
+    ch.querySelector(".cp").textContent = `${tsk(pts)} šią savaitę` + (w[1] ? ` · ${fmt(lead)} daugiau nei ${w[1][0]}` : "");
+    box.append(ch);
+    const rows = document.createElement("div"); rows.className = "wrows";
+    w.slice(0,5).forEach(([n,v],k)=>{
+      const r = document.createElement("div"); r.className = "wrow";
+      r.innerHTML = '<span class="wr"></span><span class="wn"><span class="dot"></span><span></span></span><span class="wp"></span><span class="wb"><i></i></span>';
+      r.querySelector(".wr").textContent = k+1;
+      r.querySelector(".dot").style.background = col(n);
+      r.querySelector(".wn span:last-child").textContent = n;
+      r.querySelector(".wp").textContent = fmt(v);
+      r.querySelector(".wb i").style.cssText = `width:${v/pts*100}%;background:${col(n)}`;
+      rows.append(r);
+    });
+    box.append(rows);
+  }
+  const prevWs = addDays(ws,-7);
+  if(prevWs >= weekStart(START)){
+    const pw = weekTotals(all, prevWs);
+    const lw = document.createElement("div"); lw.className = "lastweek";
+    lw.textContent = pw.length ? `Praėjusios savaitės lyderis: ${pw[0][0]} (${tsk(pw[0][1])})` : "Praėjusią savaitę taškų niekas nesurinko.";
+    box.append(lw);
+  }
+}
+
+/* ---------- Asmeninė statistika ---------- */
+let statsFor = null;
+function openStats(name){
+  statsFor = name; renderStats(name);
+  const d = $("stats-dlg"); if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute("open",""); }
+}
+function renderStats(name){
+  const all = items(), mine = all.filter(i=>i.athlete===name);
+  const total = mine.reduce((s,i)=>s+i.pts,0);
+  const ACT = active();
+  const r10 = n => Math.round(n*10)/10;
+  const ranks = ACT.map(a=>[a, r10(all.filter(i=>i.athlete===a).reduce((s,i)=>s+i.pts,0))]);
+  const rank = 1 + ranks.filter(r=>r[1] > r10(total)).length;   // lygiosios – ta pati vieta kaip lentelėje
+  const sorted = ranks.map(([a,pts])=>({a,pts})).sort((x,y)=>y.pts-x.pts || x.a.localeCompare(y.a,"lt"));
+  const prize = prizeShares(sorted)[sorted.findIndex(o=>o.a===name)] || 0;
+  const st = streakOf(name), wins = weekWins(all)[name] || 0;
+  const sp = mine.filter(i=>i.kind==="sport");
+  const bonusPts = mine.filter(i=>i.kind==="bonus").reduce((s,i)=>s+i.pts,0);
+  const h = $("st-name"); h.textContent = name; h.style.color = col(name);
+  const body = $("stats-body"); body.innerHTML = "";
+  const top = document.createElement("div"); top.className = "st-top";
+  top.innerHTML = '<span class="big"></span><span class="rk"></span>';
+  top.querySelector(".big").textContent = fmt(total);
+  top.querySelector(".rk").textContent = tsk(total).split(" ").slice(1).join(" ") + (r10(total) > 0 ? ` · ${rank} vieta iš ${ACT.length}` + (prize > 0 ? ` · prizas ${euro(prize)}` : "") : " · dar be vietos");
+  body.append(top);
+  const tiles = document.createElement("div"); tiles.className = "tiles";
+  const tile = (v,u,l)=>{ const t=document.createElement("div"); t.className="tile"; t.innerHTML="<b></b><span></span>"; t.firstChild.textContent=v; if(u){ const s=document.createElement("small"); s.textContent=" "+u; t.firstChild.append(s); } t.lastChild.textContent=l; tiles.append(t); };
+  tile(String(st.current), st.current ? "🔥" : "", "iš eilės");
+  tile(String(st.days), "d.", "aktyvios");
+  tile(String(sp.length), "", "veiklos");
+  const mins = Math.round(sp.reduce((s,i)=>s+durOf(i.e),0));
+  tile(mins < 60 ? String(mins) : fmt(Math.round(mins/6)/10), mins < 60 ? "min." : "val.", "laikas");
+  tile(String(wins), "", "sav. lyderis");
+  tile(fmt(bonusPts), "", "bonusai");
+  body.append(tiles);
+  // Savaitės
+  const h1 = document.createElement("div"); h1.className = "st-h"; h1.textContent = "Taškai pagal savaites"; body.append(h1);
+  const wk = document.createElement("div"); wk.className = "wk"; wk.append(weeklyBars(all, name)); body.append(wk);
+  // Pagal veiklas
+  const by = {};
+  for(const i of sp){ const o = by[i.e.sport] ||= {amount:0, pts:0, n:0}; o.amount += i.e.amount; o.pts += i.pts; o.n++; }
+  const h2 = document.createElement("div"); h2.className = "st-h"; h2.textContent = "Pagal veiklas"; body.append(h2);
+  if(!sp.length){ const p=document.createElement("p"); p.className="hint"; p.style.margin="0"; p.textContent="Dar nėra užregistruotų veiklų."; body.append(p); }
+  else {
+    const tb = document.createElement("table");
+    tb.innerHTML = "<thead><tr><th>Veikla</th><th>Kiek</th><th style='text-align:right'>Taškai</th></tr></thead><tbody></tbody>";
+    Object.entries(by).sort((a,b)=>b[1].pts-a[1].pts).forEach(([id,o])=>{
+      const tr = document.createElement("tr"); tr.innerHTML = "<td></td><td></td><td class='n'></td>";
+      tr.children[0].textContent = SPORT[id].name; tr.children[1].textContent = `${amountText(id,o.amount)} · ${o.n}×`; tr.children[2].textContent = fmt(o.pts);
+      tb.tBodies[0].append(tr);
+    });
+    body.append(tb);
+    const best = sp.slice().sort((a,b)=>b.pts-a.pts)[0];
+    const h3 = document.createElement("div"); h3.className = "st-h"; h3.textContent = "Didžiausia treniruotė"; body.append(h3);
+    const bp = document.createElement("div"); bp.className = "st-best";
+    bp.innerHTML = "<b></b> <small></small>";
+    bp.firstChild.textContent = `${SPORT[best.e.sport].name} ${amountText(best.e.sport,best.e.amount)} · +${tsk(best.pts)}`;
+    bp.lastChild.textContent = prettyDate(best.date) + (best.e.note ? ` · ${best.e.note}` : "");
+    body.append(bp);
+  }
+}
+function weeklyBars(all, name){
+  const cur = weekStart(seasonRefDay()), weeks = [];
+  for(let ws = weekStart(START); ws <= cur; ws = addDays(ws,7)) weeks.push(ws);
+  const vals = weeks.map(ws=>{ const we = addDays(ws,6); return all.filter(i=>i.athlete===name && i.date>=ws && i.date<=we).reduce((s,i)=>s+i.pts,0); });
+  const shown = weeks.slice(-12), sv = vals.slice(-12);
+  const max = Math.max(1, ...sv), step = niceStep(max/3), yMax = Math.ceil(max/step)*step;
+  const W = 520, H = 150, L = 30, R = 6, T = 8, B = 22, pw = W-L-R, ph = H-T-B, bw = pw/shown.length;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} taškai pagal savaites">`;
+  for(let v=0; v<=yMax+1e-9; v+=step){ const y = T+ph-v/yMax*ph; svg += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-5}" y="${y+4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${fmt(v)}</text>`; }
+  shown.forEach((ws,k)=>{
+    const v = sv[k], h = v/yMax*ph, x = L + k*bw + bw*0.18, w = bw*0.64;
+    svg += `<rect x="${x.toFixed(1)}" y="${(T+ph-h).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(h, v>0?1.5:0).toFixed(1)}" rx="2" fill="${col(name)}" opacity="${ws===cur?1:.75}"><title>${shortRange(ws)}: ${fmt(v)}</title></rect>`;
+    if(k===0 || k===shown.length-1 || shown.length<=6){ const [,m,d] = (ws < START ? START : ws).split("-").map(Number); svg += `<text x="${(L+k*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${String(m).padStart(2,"0")}.${String(d).padStart(2,"0")}</text>`; }
+  });
+  const tmp = document.createElement("div"); tmp.innerHTML = svg + "</svg>"; return tmp.firstChild;
+}
+
+/* ---------- Skiltys ---------- */
+let currentTab = "board";
+function showTab(name){
+  if(!$("tab-"+name)) name = "board";
+  // Išėjus iš formos redagavimas atšaukiamas, kad kitas „Pridėti“ nepakeistų senos veiklos
+  if(editing && name !== "log") exitEdit();
+  currentTab = name;
+  document.querySelectorAll(".tab").forEach(t=>t.hidden = t.dataset.tab !== name);
+  document.querySelectorAll(".tabbar button").forEach(b=>{ if(b.dataset.go===name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  lsSet("sl27b-tab", name);
+  window.scrollTo(0,0);
+  if(name==="chat"){ lastChatKey = ""; renderChat(); const ul=$("msgs"); ul.scrollTop = ul.scrollHeight; markChatSeen(); }
+  if(name==="log"){ syncDefaultDate(); updatePreview();
+    if(seasonClosed()){ $("f-submit").disabled = true; say("Lyga baigėsi – veiklų registracija uždaryta. Ačiū visiems! 🏁"); } }
+}
+function latestOtherMsg(){ return messages.filter(m=>m.athlete!==ME && active().includes(m.athlete)).reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); }
+function markChatSeen(){ const l = messages.reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); if(l) lsSet(SEEN_KEY, l); updateChatDot(); }
+function updateChatDot(){
+  if(currentTab==="chat" && document.visibilityState==="visible"){ const l = messages.reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); if(l && l > (lsGet(SEEN_KEY)||"")) lsSet(SEEN_KEY, l); }
+  const seen = lsGet(SEEN_KEY) || "";
+  $("chat-dot").hidden = !(latestOtherMsg() > seen);
+}
+function setupTabs(){
+  document.querySelectorAll(".tabbar button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.go)));
+  const sd = $("stats-dlg");
+  $("stats-close").addEventListener("click",()=>{ sd.close ? sd.close() : sd.removeAttribute("open"); statsFor = null; });
+  sd.addEventListener("click",ev=>{ if(ev.target===sd){ sd.close(); statsFor = null; } });
+  sd.addEventListener("close",()=>{ statsFor = null; });
+  showTab(lsGet("sl27b-tab") || "board");
+}
+
+/* ---------- Įdiegimas (PWA) ---------- */
+function setupInstall(){
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+  const btn = $("install-btn"), dlg = $("ios-dlg");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if(standalone) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints > 1);
+  if(installPrompt) btn.hidden = false;
+  window.addEventListener("beforeinstallprompt", ()=>{ btn.hidden = false; });
+  window.addEventListener("appinstalled", ()=>{ btn.hidden = true; });
+  if(ios) btn.hidden = false;
+  btn.addEventListener("click", async ()=>{
+    if(installPrompt){ const p = installPrompt; installPrompt = null; p.prompt(); try{ await p.userChoice; }catch(_){} btn.hidden = true; return; }
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+  });
+  $("ios-close").addEventListener("click",()=>dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+  dlg.addEventListener("click",ev=>{ if(ev.target===dlg) dlg.close(); });
+}
+
+/* ---------- Paleidimas ---------- */
+{ const ed = END.split("-"); $("eyebrow-top").textContent = `${TEST_SEASON ? "Bandomoji" : LEAGUE} · iki ${MONTHS[+ed[1]-1]} ${+ed[2]} d.`;
+  $("eyebrow-login").textContent = `${LEAGUE} · ${START.replace(/-/g," ")} – ${END.replace(/-/g," ")}`; }
+try{ const c = JSON.parse(lsGet(DATA_KEY)||"null"); if(c && c.ok) applyData(c); }catch(_){}
+renderRules(); setupForm(); setupActPhoto(); setupChat(); setupLogin(); setupInstall(); setupTabs();
+(()=>{ const d=$("rec-dlg");
+  $("rec-btn").addEventListener("click",()=>{ renderRecordsDlg(); if(d.showModal) d.showModal(); else d.setAttribute("open",""); });
+  $("rec-close").addEventListener("click",()=>d.close ? d.close() : d.removeAttribute("open"));
+  d.addEventListener("click",ev=>{ if(ev.target===d) d.close(); });
+})();
+(()=>{ const d=$("rules-dlg");
+  $("info-btn").addEventListener("click",()=>{ if(d.showModal) d.showModal(); else d.setAttribute("open",""); });
+  $("push-on").addEventListener("click", enablePush);
+  $("push-no").addEventListener("click", ()=>{ lsSet(PUSH_KEY, "no"); renderPush(); });
+  $("push-toggle").addEventListener("click", ()=> lsGet(PUSH_KEY) === "on" && Notification.permission === "granted" ? disablePush() : enablePush());
+  $("rules-close").addEventListener("click",()=>d.close ? d.close() : d.removeAttribute("open"));
+  d.addEventListener("click",ev=>{ if(ev.target===d) d.close(); });
+})();
+renderAll(); refresh();
+setInterval(()=>{ if(document.visibilityState==="visible") refresh(); }, 30000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") refresh(); });
+setInterval(renderClock, 60*60*1000);
+/* Atgalinis laikmatis iki starto – atnaujinamas kas sekundę; startui atėjus perpiešiama visa programėlė */
+let preStart = Date.now() < startMs();
+setInterval(()=>{
+  if(!preStart) return;
+  if(Date.now() >= startMs()){ preStart = false; renderAll(); return; }
+  if(document.visibilityState==="visible") renderClock();
+}, 1000);
+</script>
+</body>
+</html>
