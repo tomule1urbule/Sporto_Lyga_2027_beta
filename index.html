@@ -438,6 +438,13 @@ h2{font-size:17px;letter-spacing:.04em;margin-bottom:8px}
 .wrow{font-size:13.5px}
 .wrow .wb{height:2px}
 .lastweek{font-size:12px;padding-top:8px}
+.wmore{align-self:flex-start;font-size:13px}
+.wnav{display:inline-flex;align-items:center;gap:8px;flex:none}
+#h-week{min-width:0;white-space:nowrap}
+
+section[aria-labelledby=h-week] .h2row{flex-wrap:nowrap;gap:8px}
+.warr{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center;padding:0 0 2px}
+.warr:disabled{opacity:.25}
 /* Lenktynės */
 .chartbox{padding:10px 8px 8px}
 .lg-btn{padding:1px 8px;font-size:12px}
@@ -635,13 +642,12 @@ h2{font-size:17px;letter-spacing:.04em;margin-bottom:8px}
       <div class="pc-b"><button type="button" class="pc-on" id="push-on">Įjungti</button><button type="button" class="pc-no" id="push-no">Ne, ačiū</button></div>
     </div>
     <section aria-labelledby="h-board">
-      <div class="h2row"><h2 id="h-board">Turnyrinė lentelė</h2><span class="seg" role="group" aria-label="Lentelės laikotarpis"><button type="button" id="bm-season" aria-pressed="true">Sezonas</button><button type="button" id="bm-week" aria-pressed="false">Ši savaitė</button></span><span class="hbtns"><button class="info rec-btn" id="rec-btn" type="button" aria-label="Lygos rekordai" title="Lygos rekordai">🏆</button><button class="info" id="info-btn" type="button" aria-label="Kaip skaičiuojami taškai" title="Kaip skaičiuojami taškai">i</button></span></div>
-      <p class="boardnote" id="board-note" hidden></p>
+      <div class="h2row"><h2 id="h-board">Turnyrinė lentelė</h2><span class="hbtns"><button class="info rec-btn" id="rec-btn" type="button" aria-label="Lygos rekordai" title="Lygos rekordai">🏆</button><button class="info" id="info-btn" type="button" aria-label="Kaip skaičiuojami taškai" title="Kaip skaičiuojami taškai">i</button></span></div>
       <div class="board" id="board"></div>
       <p class="hint">Paspausk ant vardo – pamatysi statistiką.</p>
     </section>
     <section aria-labelledby="h-week">
-      <div class="h2row"><h2 id="h-week">Savaitės lyderis</h2><span class="weekrange" id="week-range"></span></div>
+      <div class="h2row"><h2 id="h-week">Savaitės statistika</h2><span class="wnav"><button type="button" class="warr" id="wk-prev" aria-label="Ankstesnė savaitė" hidden>‹</button><button type="button" class="warr" id="wk-next" aria-label="Kita savaitė" hidden>›</button></span></div>
       <div class="card week" id="week"></div>
     </section>
     <section aria-labelledby="h-race">
@@ -823,14 +829,14 @@ const SPORTS = [
 const SPORT = Object.fromEntries(SPORTS.map(s=>[s.id,s]));
 const ICON = {run:"🏃", walk:"🚶", bike:"🚴", swim:"🏊", gym:"🏋️", games:"⚽", dance:"💃", hiit:"⚡", martial:"🥊", xc:"🎿", ski:"🏂", hunt:"🎣"};
 /* Trumpas kiekis ikonai: 97 km, 13,5 km, 9 val., 45 min. */
-function shortAmt(id, v){ const s = SPORT[id]; if(s.unit==="km") return (v>=20 ? Math.round(v) : fmt(Math.round(v*10)/10)) + " km"; return v>=60 ? fmt(Math.round(v/60*10)/10)+" val." : Math.round(v)+" min."; }
-/* Kiek pilnų dienų iš eilės žaidėjas nesportavo (šiandiena neskaičiuojama) */
+function shortAmt(id, v){ const s = SPORT[id]; if(s.unit==="km") return fmt(Math.round(v*10)/10) + " km"; const m = Math.round(v); return m>=60 ? Math.floor(m/60)+(m%60 ? ":"+String(m%60).padStart(2,"0") : "")+" val." : m+" min."; }
+/* Rekordui lyginama taip, kaip rodoma (km – 0,1 tikslumu, laikas – minutėmis), kad „rekordas“ ir „buvo“ niekada nesutaptų */
+function recVal(id, v){ return SPORT[id].unit==="km" ? Math.round(v*10)/10 : Math.round(v); }
+/* Kiek dienų praėjo nuo paskutinės veiklos (šiandiena įskaičiuota) – skaičiuojama taip pat kaip vakaro priminimas */
 function idleDays(name){
   const t = lastLogDay(); if(t < START) return 0;
   const ds = sportEntries().filter(e=>e.athlete===name && e.date<=t).map(e=>e.date).sort();
-  const from = ds.length ? addDays(ds[ds.length-1],1) : START;
-  let n = 0; for(let d=from; d<t; d=addDays(d,1)) n++;
-  return n;
+  return dayDiff(ds.length ? ds[ds.length-1] : addDays(START,-1), t);
 }
 /* Mažiausia veikla, kuri užskaitoma (km arba min.) */
 const MINS = {run:3, walk:3, bike:10, swim:0.3, gym:20, games:20, dance:20, hiit:20, martial:20, xc:20, ski:20, hunt:45};
@@ -919,7 +925,9 @@ async function pushToken(){
 async function savePushToken(){
   const token = await pushToken();
   if(!token) throw new Error("token");
+  const old = lsGet(PUSH_TOK);
   await apiPost({action:"pushSub", athlete:ME, token, platform:pushPlatform()});
+  if(old && old !== token) apiPost({action:"pushUnsub", token:old}).catch(()=>{});   // senas to paties telefono žetonas nebereikalingas
   lsSet(PUSH_TOK, token); lsSet(PUSH_AT, String(Date.now()));
 }
 /* Įjungiama tik paspaudus mygtuką (iPhone kitaip neleidžia paklausti leidimo) */
@@ -939,14 +947,24 @@ async function disablePush(){
   try{ const m = await loadFirebase(); await m.deleteToken(); }catch(_){}
   lsSet(PUSH_KEY, "off"); lsSet(PUSH_TOK, ""); pushBusy = false; renderPush();
 }
-/* Kas kelias valandas žetonas atnaujinamas – iPhone jį kartais pameta */
+/* Kas kelias valandas žetonas atnaujinamas – iPhone jį kartais pameta.
+   Jei telefonas leidimą dar turi, bet programėlės įrašas dingo (išvalyti duomenys) – priminimai tyliai atkuriami, neklausiant iš naujo. */
+function pushHeal(){
+  const st = lsGet(PUSH_KEY);
+  if(st === "on" || st === "off" || !("Notification" in window) || Notification.permission !== "granted") return false;
+  lsSet(PUSH_KEY, "on"); lsSet(PUSH_AT, "0"); return true;
+}
 function refreshPush(){
-  if(!pushSupported || !ME || !pushCapable() || lsGet(PUSH_KEY) !== "on" || Notification.permission !== "granted" || pushBusy) return;
+  if(!pushSupported || !ME || !pushCapable() || pushBusy) return;
+  if(pushHeal()) renderPush();
+  try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(_){}   // prašoma, kad telefonas neištrintų programėlės duomenų
+  if(lsGet(PUSH_KEY) !== "on" || Notification.permission !== "granted") return;
   if(Date.now() - Number(lsGet(PUSH_AT) || 0) < 6*3600e3) return;
   lsSet(PUSH_AT, String(Date.now()));
   savePushToken().catch(()=>{});
 }
 function renderPush(){
+  if(pushSupported && ME && pushCapable()) pushHeal();
   const on = lsGet(PUSH_KEY) === "on", st = lsGet(PUSH_KEY), cap = pushCapable();
   const perm = ("Notification" in window) ? Notification.permission : "denied";
   $("push-card").hidden = pushBusy || !(pushSupported && cap && ME && !st && perm !== "denied");
@@ -957,8 +975,9 @@ function renderPush(){
   btn.hidden = true; btn.disabled = pushBusy;
   if(!cap) txt.textContent = IS_IOS && !IS_STANDALONE ? "Priminimai veikia tik įdiegtoje programėlėje (pridėtoje į pradžios ekraną)." : "Šis telefonas ar naršyklė priminimų nepalaiko.";
   else if(perm === "denied") txt.textContent = "Priminimai užblokuoti telefono nustatymuose. Įjunk pranešimus „Sporto Lyga“ programėlei ir grįžk čia.";
-  else if(on && perm === "granted"){ txt.textContent = "Įjungta: bonuso dienos rytą (8–9 val.) ir vakare (20–21 val.), jei 2 dienas nieko neįrašei."; btn.hidden = false; btn.textContent = "Išjungti priminimus"; btn.className = "pc-on off"; }
-  else { txt.textContent = "Išjungta. Priminimai ateina bonuso dienos rytą ir vakare, jei 2 dienas nieko neįrašei."; btn.hidden = false; btn.textContent = "Įjungti priminimus"; btn.className = "pc-on"; }
+  else if(on && perm !== "granted"){ txt.textContent = "Telefonas atšaukė leidimą rodyti pranešimus, todėl priminimai neateina. Paspausk ir leisk vėl."; btn.hidden = false; btn.textContent = "Įjungti priminimus"; btn.className = "pc-on"; }
+  else if(on && perm === "granted"){ txt.textContent = "Įjungta: naujos žinutės Pokalbiuose, bonuso dienos rytą (8–9 val.) ir vakare (20–21 val.), jei 3 dienas iš eilės nieko neįrašei."; btn.hidden = false; btn.textContent = "Išjungti priminimus"; btn.className = "pc-on off"; }
+  else { txt.textContent = "Išjungta. Įjungus ateina pranešimai apie naujas žinutes Pokalbiuose, bonuso dienos rytą ir vakare, jei 3 dienas iš eilės nieko neįrašei."; btn.hidden = false; btn.textContent = "Įjungti priminimus"; btn.className = "pc-on"; }
 }
 
 let ME = null;
@@ -1119,14 +1138,9 @@ function renderClock(){
 }
 
 /* ---------- Turnyrinė lentelė ---------- */
-let boardMode = "season";
-function setBoardMode(m){ boardMode = m; $("bm-season").setAttribute("aria-pressed", m==="season"); $("bm-week").setAttribute("aria-pressed", m==="week"); renderAll(); }
 function renderBoard(allIn){
   const ACT = active();
-  const wk = boardMode==="week", ws = weekStart(seasonRefDay());
-  const all = wk ? allIn.filter(it=>it.date>=ws && it.date<=addDays(ws,6)) : allIn;
-  const note = $("board-note"); note.hidden = !wk;
-  if(wk) note.textContent = `${shortRange(ws)} · ` + (ws < START ? "pirmoji sezono savaitė" : "taškai skaičiuojami nuo pirmadienio");
+  const ws = weekStart(seasonRefDay()), all = allIn;
   const pw = weekTotals(allIn, addDays(ws,-7)), mvp = (addDays(ws,-7) >= weekStart(START) && pw.length) ? pw[0][0] : null;
   const by = Object.fromEntries(ACT.map(a=>[a,{pts:0,sports:{},bonus:0}]));
   for(const it of all){
@@ -1141,7 +1155,7 @@ function renderBoard(allIn){
   board.classList.toggle("compact", order.length >= 8);
   if(!order.length){ const p=document.createElement("p"); p.className="sub"; p.style.margin="12px 0"; p.textContent="Dar niekas neprisijungė. Pasirink savo vardą ir spalvą – atsirasi lentelėje."; board.append(p); return; }
   const top = order[0].pts || 1;
-  const shares = wk ? order.map(()=>0) : prizeShares(order);
+  const shares = prizeShares(order);
   let rank = 0, prev = null;
   order.forEach((r,k)=>{
     if(r.pts !== prev){ rank = k+1; prev = r.pts; }
@@ -1165,7 +1179,7 @@ function renderBoard(allIn){
     row.querySelector(".v").textContent = fmt(r.pts);
     row.querySelector(".bar i").style.cssText = `width:${r.pts/top*100}%;background:${color}`;
     const idl = idleDays(r.a);
-    if(idl >= 3){ const el=row.querySelector(".idle"); el.hidden=false; el.textContent=`💤 ${idl} d.`; el.title=`Nesportavo ${idl} ${plural(idl,"dieną","dienas","dienų")} iš eilės`; }
+    if(idl >= 3){ const el=row.querySelector(".idle"); el.hidden=false; el.textContent=`💤 ${idl} d.`; el.title=`${idl} ${plural(idl,"diena","dienos","dienų")} be veiklos`; }
     board.append(row);
   });
   // Riba tarp prizinių ir kitų vietų
@@ -1275,8 +1289,9 @@ async function claimBonus(ev, b){
 /* ---------- Kalendorius ---------- */
 function renderCalendar(all){
   const t = todayStr();
-  if(!calMonth) calMonth = t.slice(0,7);
-  if(!calSel) calSel = t;
+  // Iki starto kalendorius atsidaro sausio mėnesiu (ten bonusai), pažymėta sausio 1 d.
+  if(!calMonth) calMonth = (t < START ? START : t).slice(0,7);
+  if(!calSel) calSel = t < START ? START : t;
   const [Y, M] = calMonth.split("-").map(Number);
   $("cal-title").textContent = `${MONTHS_NOM[M-1]} ${Y}`;
   const grid = $("cal-grid"); grid.innerHTML = "";
@@ -1365,7 +1380,8 @@ function renderChart(all){
     svg += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
     svg += `<text x="${L-6}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${fmt(v)}</text>`;
   }
-  [[0, first], [last, lastDate]].forEach(([d,ds],k)=>{
+  // Pirmomis dienomis abi datos susidurtų – tada rodoma tik pradžios data
+  (x(last) - x(0) >= 170 ? [[0, first], [last, lastDate]] : [[0, first]]).forEach(([d,ds],k)=>{
     const [, m, dd] = ds.split("-").map(Number);
     const l = MONTHS[m-1].charAt(0).toUpperCase()+MONTHS[m-1].slice(1)+" "+dd;
     svg += `<text x="${x(d)}" y="${H-6}" text-anchor="${k===0?"start":"end"}" font-size="14" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${l}</text>`;
@@ -1435,7 +1451,7 @@ function setupForm(){
   $("more").addEventListener("click",()=>{ feedLimit+=25; renderFeed(items()); });
   $("form").addEventListener("submit",onSubmit);
   $("f-pre-rules").addEventListener("click",()=>$("info-btn").click());
-  $("f-pre-cal").addEventListener("click",()=>showTab("cal"));
+  $("f-pre-cal").addEventListener("click",()=>{ if(todayStr() < START){ calMonth = START.slice(0,7); calSel = START; renderCalendar(items()); } showTab("cal"); });
   $("cal-prev").addEventListener("click",()=>shiftMonth(-1));
   $("cal-next").addEventListener("click",()=>shiftMonth(1));
   updatePreview();
@@ -1675,12 +1691,13 @@ function renderFeedFilter(){
   const want = '<option value="">Visi</option>' + act.map(a=>`<option>${a}</option>`).join("");
   if(ff.dataset.k !== act.join(",")){ ff.innerHTML = want; ff.dataset.k = act.join(","); ff.value = act.includes(cur) ? cur : ""; }
 }
-document.addEventListener("DOMContentLoaded",()=>{ $("bm-season").onclick=()=>setBoardMode("season"); $("bm-week").onclick=()=>setBoardMode("week"); });
 function maybePostRecap(){
   if(!chatSupported || !ME || busy) return;
   const now = new Date(), t = todayStr();
   const ws = weekStart(t), prev = addDays(ws,-7);
-  if(t === ws && now.getHours() < 8) return;
+  // Apžvalga – trečiadienį nuo 8:00: sekmadienio veiklas dar galima įrašyti iki antradienio pabaigos
+  const wed = addDays(ws, 2);
+  if(t < wed || (t === wed && now.getHours() < 8)) return;
   if(prev < weekStart(START) || prev > END) return;
   const key = "sl27b-recap-" + prev;
   if(messages.some(m=>m.id === "recap-"+prev) || lsGet(key)) return;
@@ -2243,7 +2260,7 @@ function weekTotals(all, ws){
   for(const it of all){ if(it.date>=ws && it.date<=we) tot[it.athlete] = (tot[it.athlete]||0) + it.pts; }
   return Object.entries(tot).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0],"lt"));
 }
-/* Pirmadienio savaitės apžvalga (serveryje bus siunčiama automatiškai pirmadienį 8:00) */
+/* Savaitės apžvalga – trečiadienį nuo 8:00 (siunčia pirmas tą dieną programėlę atidaręs telefonas) */
 /* Lygos rekordai: per savaitę pagerinti geriausi rezultatai kiekvienoje sporto šakoje (km arba min.).
    Skaičiuojama tik nuo RECORD_FROM (2 savaitės nuo sezono pradžios); ankstesnės veiklos – tik atskaitos taškas. */
 const RECORD_FROM = addDays(START, 14);
@@ -2254,7 +2271,7 @@ function weekRecords(ws, we){
     const mine = sp.filter(e=>e.sport===s.id);
     const base = mine.filter(e=>e.date < from).sort((a,b)=>b.amount-a.amount)[0];
     const best = mine.filter(e=>e.date >= from && e.date <= we).sort((a,b)=>b.amount-a.amount)[0];
-    if(!base || !best || best.amount <= base.amount) continue;
+    if(!base || !best || recVal(s.id,best.amount) <= recVal(s.id,base.amount)) continue;
     const name = s.name.split(" /")[0];
     out.push([best.amount/base.amount, [ICON[s.id], name, best.athlete, shortAmt(s.id,best.amount), `buvo ${shortAmt(s.id,base.amount)} · ${base.athlete}`].join("|")]);
   }
@@ -2288,9 +2305,9 @@ function weeklyRecap(all, ws){
   const km = wkE.filter(e=>SPORT[e.sport].unit==="km").reduce((s,e)=>s+e.amount,0), h = wkE.reduce((s,e)=>s+durOf(e),0)/60;
   L.push(`💪 Visi kartu: ${wkE.length} ${plural(wkE.length,"veikla","veiklos","veiklų")} · ${fmt(Math.round(h))} val. · ${fmt(Math.round(km))} km`);
   L.push(`🏁 Sezono top 3: ${after.slice(0,3).map(x=>`${x[0]} ${fmt(x[1])}`).join(" · ")}`);
-  const nb = activeBonuses().filter(b=>b.date>we).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  if(nb) L.push(`⭐ Kitas bonusas: ${bDateText(nb)} – ${nb.title}`);
-  L.push("Gero savaitės starto! 💪");
+  const td = todayStr(), nb = activeBonuses().filter(b=>bEnd(b)>=td && b.date>we).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(nb) L.push(`⭐ ${nb.date<=td ? "Šiandien bonusas" : "Kitas bonusas"}: ${bDateText(nb)} – ${nb.title}`);
+  L.push("Pirmyn į antrą savaitės pusę! 💪");
   return L.join("\n");
 }
 function weekWins(all){
@@ -2301,13 +2318,23 @@ function weekWins(all){
   return wins;
 }
 function shortRange(ws){ let we = addDays(ws,6); if(we > END) we = END; if(ws < START) ws = START; const [,m1,d1] = ws.split("-").map(Number), [,m2,d2] = we.split("-").map(Number); return m1===m2 ? `${MONTHS[m1-1]} ${d1}–${d2} d.` : `${MONTHS[m1-1]} ${d1} d. – ${MONTHS[m2-1]} ${d2} d.`; }
+let weekExpanded = false, weekBack = 0;   // weekBack – kiek savaičių atgal žiūrima (0 = ši savaitė)
 function renderWeek(all){
-  const ws = weekStart(seasonRefDay()), box = $("week"); box.innerHTML = "";
-  $("week-range").textContent = shortRange(ws);
+  const cur = weekStart(seasonRefDay()), first = weekStart(START), maxBack = Math.max(0, Math.round((Date.parse(cur)-Date.parse(first))/6048e5));
+  if(weekBack > maxBack) weekBack = maxBack;
+  const ws = addDays(cur, -7*weekBack), past = weekBack > 0, box = $("week"); box.innerHTML = "";
+  const rg = document.createElement("div"); rg.className = "weekrange"; rg.textContent = shortRange(ws) + (past ? "" : " · ši savaitė");
+  box.append(rg);
+  // Rodyklės – tik nuo antros sezono savaitės
+  const pv = $("wk-prev"), nx = $("wk-next");
+  pv.hidden = nx.hidden = maxBack === 0;
+  pv.disabled = weekBack >= maxBack; nx.disabled = weekBack === 0;
+  pv.onclick = ()=>{ if(weekBack < maxBack){ weekBack++; renderWeek(items()); } };
+  nx.onclick = ()=>{ if(weekBack > 0){ weekBack--; renderWeek(items()); } };
   const w = weekTotals(all, ws);
   if(!w.length){
     const p = document.createElement("p"); p.className = "hint"; p.style.margin = "0";
-    p.textContent = "Šią savaitę taškų dar niekas nesurinko. Pirmas užregistravęs veiklą taps lyderiu.";
+    p.textContent = past ? "Tą savaitę taškų niekas nesurinko." : "Šią savaitę taškų dar niekas nesurinko. Pirmas užregistravęs veiklą taps lyderiu.";
     box.append(p);
   } else {
     const [name, pts] = w[0];
@@ -2315,13 +2342,18 @@ function renderWeek(all){
     ch.innerHTML = '<div><div class="cn"></div><div class="cp"></div></div>';
     ch.querySelector(".cn").textContent = name; ch.querySelector(".cn").style.color = col(name);
     const lead = w[1] ? pts - w[1][1] : 0;
-    ch.querySelector(".cp").textContent = `${tsk(pts)} šią savaitę` + (w[1] ? ` · ${fmt(lead)} daugiau nei ${w[1][0]}` : "");
+    ch.querySelector(".cp").textContent = (past ? `🏆 ${tsk(pts)}` : `${tsk(pts)} šią savaitę`) + (w[1] ? ` · ${fmt(lead)} daugiau nei ${w[1][0]}` : "");
     box.append(ch);
     const rows = document.createElement("div"); rows.className = "wrows";
-    w.slice(0,5).forEach(([n,v],k)=>{
+    // Pilna savaitės lentelė: visi žaidėjai (ir su 0 tšk.), lygiosios – ta pati vieta
+    const got = Object.fromEntries(w), full = active().map(a=>[a, Math.round((got[a]||0)*10)/10])
+      .sort((x,y)=>y[1]-x[1] || x[0].localeCompare(y[0],"lt"));
+    let rk = 0, pv = null;
+    const ranked = full.map(([n,v],k)=>{ if(v!==pv){ rk=k+1; pv=v; } return [n,v,v>0?rk:"–"]; });
+    (weekExpanded ? ranked : ranked.filter(x=>x[1]>0).slice(0,5)).forEach(([n,v,place])=>{
       const r = document.createElement("div"); r.className = "wrow";
       r.innerHTML = '<span class="wr"></span><span class="wn"><span class="dot"></span><span></span></span><span class="wp"></span><span class="wb"><i></i></span>';
-      r.querySelector(".wr").textContent = k+1;
+      r.querySelector(".wr").textContent = place;
       r.querySelector(".dot").style.background = col(n);
       r.querySelector(".wn span:last-child").textContent = n;
       r.querySelector(".wp").textContent = fmt(v);
@@ -2329,9 +2361,16 @@ function renderWeek(all){
       rows.append(r);
     });
     box.append(rows);
+    if(ranked.length > 5){
+      const mb = document.createElement("button"); mb.type = "button"; mb.className = "link wmore";
+      mb.textContent = weekExpanded ? "Rodyti mažiau" : `Rodyti daugiau (${ranked.length})`;
+      mb.setAttribute("aria-expanded", weekExpanded);
+      mb.onclick = ()=>{ weekExpanded = !weekExpanded; renderWeek(items()); };
+      box.append(mb);
+    }
   }
   const prevWs = addDays(ws,-7);
-  if(prevWs >= weekStart(START)){
+  if(!past && prevWs >= weekStart(START)){
     const pw = weekTotals(all, prevWs);
     const lw = document.createElement("div"); lw.className = "lastweek";
     lw.textContent = pw.length ? `Praėjusios savaitės lyderis: ${pw[0][0]} (${tsk(pw[0][1])})` : "Praėjusią savaitę taškų niekas nesurinko.";
@@ -2433,7 +2472,9 @@ function showTab(name){
     if(seasonClosed()){ $("f-submit").disabled = true; say("Lyga baigėsi – veiklų registracija uždaryta. Ačiū visiems! 🏁"); } }
 }
 function latestOtherMsg(){ return messages.filter(m=>m.athlete!==ME && active().includes(m.athlete)).reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); }
-function markChatSeen(){ const l = messages.reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); if(l) lsSet(SEEN_KEY, l); updateChatDot(); }
+function markChatSeen(){ const l = messages.reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); if(l) lsSet(SEEN_KEY, l); updateChatDot(); clearChatNotes(); }
+/* Atidarius Pokalbius telefono pranešimai apie žinutes nuimami */
+function clearChatNotes(){ try{ navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r=>r && r.getNotifications({tag:"chat"})).then(ns=>(ns||[]).forEach(n=>n.close())).catch(()=>{}); }catch(_){} }
 function updateChatDot(){
   if(currentTab==="chat" && document.visibilityState==="visible"){ const l = messages.reduce((mx,m)=>String(m.createdAt)>mx?String(m.createdAt):mx, ""); if(l && l > (lsGet(SEEN_KEY)||"")) lsSet(SEEN_KEY, l); }
   const seen = lsGet(SEEN_KEY) || "";
@@ -2445,7 +2486,11 @@ function setupTabs(){
   $("stats-close").addEventListener("click",()=>{ sd.close ? sd.close() : sd.removeAttribute("open"); statsFor = null; });
   sd.addEventListener("click",ev=>{ if(ev.target===sd){ sd.close(); statsFor = null; } });
   sd.addEventListener("close",()=>{ statsFor = null; });
-  showTab(lsGet("sl27b-tab") || "board");
+  // Paspaudus pranešimą apie žinutę programėlė atsidaro Pokalbiuose (#chat)
+  const fromNote = location.hash === "#chat";
+  if(fromNote) try{ history.replaceState(null, "", location.pathname + location.search); }catch(_){}
+  showTab(fromNote ? "chat" : (lsGet("sl27b-tab") || "board"));
+  if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", ev=>{ if(ev.data && ev.data.go === "chat"){ showTab("chat"); refresh(); } });
 }
 
 /* ---------- Įdiegimas (PWA) ---------- */
