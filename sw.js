@@ -1,5 +1,5 @@
 /* Sporto Lyga 2027 – service worker: programėlė veikia kaip įdiegta, o atnaujinimai pasiekia iškart */
-const CACHE = "sl27b-v57";
+const CACHE = "sl27b-v58";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon.png"];
 
 self.addEventListener("install", e => {
@@ -40,7 +40,7 @@ async function showChat(d) {
   const pd = (prev && prev.data) || {};
   const total = (Number(pd.n) || 0) + n;
   const all = (pd.lines || []).concat(lines).slice(-6);
-  const title = total === 1 ? "💬 " + (d.from || "Pokalbiai") : "💬 " + total + " " + zinutes(total);
+  const title = total === 1 ? "💬 " + (d.who || "Pokalbiai") : "💬 " + total + " " + zinutes(total);
   const body = total === 1 ? (d.text || "") : all.join("\n");
   return self.registration.showNotification(title, {
     body: body, icon: "icon-192.png", tag: "chat", renotify: true, data: { url: "./#chat", n: total, lines: all }

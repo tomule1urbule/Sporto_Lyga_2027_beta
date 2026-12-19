@@ -513,7 +513,8 @@ function sendPushTo_(athlete, title, body, tag, extra) {
     });
     const code = res.getResponseCode();
     if (code === 200) sent++;
-    else if (code === 404 || /UNREGISTERED|INVALID_ARGUMENT/.test(res.getContentText())) removePushToken_(r.token);
+    // Ištrinamas tik tikrai nebegaliojantis žetonas (ne bet kokia klaida)
+    else if (code === 404 || /UNREGISTERED|registration token is not a valid/i.test(res.getContentText())) removePushToken_(r.token);
     else console.log('FCM klaida ' + code + ': ' + res.getContentText());
   });
   return sent;
@@ -604,17 +605,17 @@ function pushChat() {
     const one = mine.length === 1 ? mine[0] : null;
     const title = one ? '💬 ' + one.athlete : '💬 ' + mine.length + ' naujos žinutės';
     const body = one ? chatLine_(one) : lines.join('\n');
-    n += sendPushTo_(a, title, body, 'chat', { kind: 'chat', n: String(mine.length), lines: JSON.stringify(lines), from: one ? one.athlete : '', text: one ? chatLine_(one) : '', url: './#chat' });
+    n += sendPushTo_(a, title, body, 'chat', { kind: 'chat', n: String(mine.length), lines: JSON.stringify(lines), who: one ? one.athlete : '', text: one ? chatLine_(one) : '', url: './#chat' });
   });
   return n;
 }
 // Testas: pavyzdiniai pranešimai apie žinutes (tik Tomui) – viena žinutė, tada dar dvi (susijungia į „3 naujos žinutės“)
 function testChat() {
   const a = { athlete: 'Jimiz', text: 'Kas rytoj ryte bėga 10 km? 🏃' };
-  let n = sendPushTo_('Tomas', '💬 Jimiz', chatLine_(a), 'chat', { kind: 'chat', n: '1', lines: JSON.stringify(['Jimiz: ' + chatLine_(a)]), from: 'Jimiz', text: chatLine_(a), url: './#chat' });
+  let n = sendPushTo_('Tomas', '💬 Jimiz', chatLine_(a), 'chat', { kind: 'chat', n: '1', lines: JSON.stringify(['Jimiz: ' + chatLine_(a)]), who: 'Jimiz', text: chatLine_(a), url: './#chat' });
   Utilities.sleep(4000);
   const l = ['Vyga: Aš! 7:30 prie Santakos', 'Erika: 📷 Nuotrauka'];
-  n += sendPushTo_('Tomas', '💬 2 naujos žinutės', l.join('\n'), 'chat', { kind: 'chat', n: '2', lines: JSON.stringify(l), from: '', text: '', url: './#chat' });
+  n += sendPushTo_('Tomas', '💬 2 naujos žinutės', l.join('\n'), 'chat', { kind: 'chat', n: '2', lines: JSON.stringify(l), who: '', text: '', url: './#chat' });
   console.log('Išsiųsta pranešimų: ' + n);
   return n;
 }
